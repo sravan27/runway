@@ -1,0 +1,41 @@
+name: Demo feedback
+description: Feedback on the live product shell, trajectory panel, or re-anchor experience.
+title: "[Demo feedback]: "
+labels:
+  - feedback
+  - demo-feedback
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: What you were looking at
+      description: Which example or repo were you using?
+      placeholder: Billing UI -> Backend Drift example
+    validations:
+      required: true
+  - type: textarea
+    id: first_impression
+    attributes:
+      label: First impression
+      description: What was instantly clear, and what was not?
+    validations:
+      required: true
+  - type: textarea
+    id: strongest_value
+    attributes:
+      label: Most valuable moment
+      description: Which part felt most useful?
+      placeholder: Recovery window, protected breach evidence, re-anchor prompt, trajectory replay
+  - type: textarea
+    id: weakest_value
+    attributes:
+      label: Where it still feels weak
+      description: What felt vague, noisy, or unconvincing?
+    validations:
+      required: true
+  - type: textarea
+    id: one_change
+    attributes:
+      label: One change that would make this feel indispensable
+    validations:
+      required: true

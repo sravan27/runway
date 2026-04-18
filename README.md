@@ -67,6 +67,21 @@ python3 -m runway.api
 
 Then open `http://127.0.0.1:8000`.
 
+## Feedback Wanted
+
+Runway is ready for targeted feedback from developers doing real AI-assisted coding work.
+
+The highest-signal feedback is:
+
+- a `false positive` where Runway warned but the session was still on route
+- a `false negative` where Runway missed real drift
+- a `near miss` where the session drifted briefly and recovered
+
+Use:
+
+- [GitHub Discussions](https://github.com/sravan27/runway/discussions) for open-ended feedback, use cases, and questions
+- the issue forms for structured `false positive`, `false negative`, and `demo feedback` reports
+
 The frontend talks to a small local FastAPI layer over the existing Runway engine:
 
 - `GET /api/health`

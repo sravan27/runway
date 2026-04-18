@@ -1,0 +1,50 @@
+name: False negative
+description: Runway missed drift that should have been caught earlier.
+title: "[False negative]: "
+labels:
+  - feedback
+  - false-negative
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this when a session drifted, but Runway stayed too quiet or reacted too late.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Intended task
+      description: What should the session have stayed focused on?
+    validations:
+      required: true
+  - type: textarea
+    id: drift
+    attributes:
+      label: What drifted
+      description: What work entered the session that should have triggered Runway?
+      placeholder: |
+        touched auth
+        added schema changes
+        spread into shared/core files
+    validations:
+      required: true
+  - type: textarea
+    id: when
+    attributes:
+      label: When Runway should have reacted
+      description: Call out the checkpoint, file, or moment where drift became obvious.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files or diff excerpts
+      description: Paste the most relevant files or excerpts.
+    validations:
+      required: true
+  - type: textarea
+    id: desired
+    attributes:
+      label: What you expected
+      description: What categories, severity, or re-anchor guidance should Runway have produced?
+    validations:
+      required: true

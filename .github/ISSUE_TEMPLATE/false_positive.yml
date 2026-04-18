@@ -1,0 +1,52 @@
+name: False positive
+description: Runway flagged drift, but the session was still on the intended route.
+title: "[False positive]: "
+labels:
+  - feedback
+  - false-positive
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this when Runway warned even though the diff was still aligned with your intended work.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Intended task
+      description: What were you actually trying to ship?
+      placeholder: Add a billing renewal assist panel without broadening the implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints and scope
+      description: Paste the key constraints, focus paths, or protected paths.
+      placeholder: |
+        UI only
+        Preserve API contract
+        focus_paths: src/features/billing/**
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What Runway flagged
+      description: Include the severity, categories, or the generated re-anchor prompt if helpful.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files or diff excerpts
+      description: The most relevant paths or excerpts that made this look wrong.
+      placeholder: |
+        src/features/billing/schemaPreview.tsx
+        src/components/payments/statusLegend.tsx
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this was actually on route
+      description: Tell us what heuristic should have stayed quiet here.
+    validations:
+      required: true

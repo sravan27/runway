@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub Discussions
+    url: https://github.com/sravan27/runway/discussions
+    about: Ask open-ended questions, share session traces, and discuss where Runway should go next.
