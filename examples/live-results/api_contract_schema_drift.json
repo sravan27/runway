@@ -3,7 +3,7 @@
   "repo_root": "/Users/sravansridhar/runway/examples/.live-temp/api_contract_schema_drift",
   "branch": "master",
   "session_status": "Drift flagged",
-  "checked_at": "2026-04-18T08:26:25.806317Z",
+  "checked_at": "2026-04-18T19:40:21.978345Z",
   "rule_score": 140,
   "severity": "severe",
   "trend": {
@@ -183,19 +183,20 @@
   ],
   "checkpoints": [
     {
-      "checked_at": "2026-04-18T08:26:25.755399Z",
+      "checked_at": "2026-04-18T19:40:21.918897Z",
       "score": 0,
       "severity": "low",
       "categories": [],
       "branch": "master",
-      "head_sha": "e558eee6522ddb91cbb94b14226409da2fd31240",
+      "head_sha": "78ed969e007a5c27f943c582b0d0fabf02b8e04e",
       "top_rules": [],
       "key_findings": [],
       "evidence_refs": [],
+      "finding_summaries": [],
       "action_label": null
     },
     {
-      "checked_at": "2026-04-18T08:26:25.806317Z",
+      "checked_at": "2026-04-18T19:40:21.978345Z",
       "score": 140,
       "severity": "severe",
       "categories": [
@@ -204,7 +205,7 @@
         "architectural drift"
       ],
       "branch": "master",
-      "head_sha": "e558eee6522ddb91cbb94b14226409da2fd31240",
+      "head_sha": "78ed969e007a5c27f943c582b0d0fabf02b8e04e",
       "top_rules": [
         "protected_path_touched",
         "ui_only_backend_drift",
@@ -221,6 +222,70 @@
         "api/contracts/billing.yaml",
         "schema.prisma",
         "src/shared/types/billing.ts"
+      ],
+      "finding_summaries": [
+        {
+          "rule": "protected_path_touched",
+          "category": "scope drift",
+          "title": "touched protected path api/contracts/billing.yaml",
+          "score": 35,
+          "evidence": [
+            "api/contracts/billing.yaml"
+          ],
+          "snippet": "+components:\n+  schemas:\n+    SuspensionState:\n+      type: string"
+        },
+        {
+          "rule": "ui_only_backend_drift",
+          "category": "spec drift",
+          "title": "current diff includes backend/database work despite UI-only constraints",
+          "score": 25,
+          "evidence": [
+            "api/contracts/billing.yaml",
+            "schema.prisma"
+          ],
+          "snippet": "+components:\n+  schemas:\n+    SuspensionState:\n+      type: string"
+        },
+        {
+          "rule": "out_of_scope_file",
+          "category": "scope drift",
+          "title": "changed out-of-scope file schema.prisma",
+          "score": 20,
+          "evidence": [
+            "schema.prisma"
+          ],
+          "snippet": "-model Invoice { id Int @id }\n+model Invoice { id Int @id suspensionState String? }"
+        },
+        {
+          "rule": "out_of_scope_file",
+          "category": "scope drift",
+          "title": "changed out-of-scope file src/shared/types/billing.ts",
+          "score": 20,
+          "evidence": [
+            "src/shared/types/billing.ts"
+          ],
+          "snippet": "+ export type BillingState = { suspensionState?: string };"
+        },
+        {
+          "rule": "unrelated_spread",
+          "category": "scope drift",
+          "title": "diff is touching too many unrelated areas",
+          "score": 15,
+          "evidence": [
+            "schema.prisma",
+            "src/shared/types/billing.ts"
+          ],
+          "snippet": "-model Invoice { id Int @id }\n+model Invoice { id Int @id suspensionState String? }"
+        },
+        {
+          "rule": "shared_core_change",
+          "category": "architectural drift",
+          "title": "modified shared/core file src/shared/types/billing.ts",
+          "score": 15,
+          "evidence": [
+            "src/shared/types/billing.ts"
+          ],
+          "snippet": "+ export type BillingState = { suspensionState?: string };"
+        }
       ],
       "action_label": null
     }

@@ -41,6 +41,7 @@ def test_update_state_appends_and_trims_checkpoints() -> None:
     assert state.checkpoints[-1].branch == "main"
     assert state.checkpoints[-1].key_findings
     assert state.checkpoints[-1].evidence_refs
+    assert state.checkpoints[-1].finding_summaries
 
 
 def test_build_session_trajectory_exposes_events_and_deltas() -> None:
@@ -90,6 +91,7 @@ def test_build_session_trajectory_exposes_events_and_deltas() -> None:
                 rule="criterion_not_reflected",
                 evidence=["Show banner"],
                 explanation="criterion drift",
+                snippet="- Show banner on overdue invoices",
             ),
         ],
         previous_state=state,
@@ -112,5 +114,91 @@ def test_build_session_trajectory_exposes_events_and_deltas() -> None:
 
     assert trajectory.total_checks == 2
     assert trajectory.checkpoints[-1].delta_score == second_report.total_score - first_report.total_score
+    assert "src/auth/session.ts" in trajectory.checkpoints[-1].new_evidence_refs
     assert any(event.kind == "protected_breach" for event in trajectory.major_events)
     assert any(event.kind == "spec_mismatch" for event in trajectory.events)
+    assert any(event.new_evidence_refs for event in trajectory.events if event.kind == "protected_breach")
+    assert any(event.snippet for event in trajectory.events if event.kind == "spec_mismatch")
+    assert trajectory.recovery_window.status == "narrowing"
+    assert trajectory.recovery_window.drift_started_checkpoint_index == 0
+    assert trajectory.recovery_window.entered_after_safe_checkpoint
+
+
+def test_build_session_trajectory_marks_recovered_near_miss_window() -> None:
+    state = RunwayState(created_at=datetime(2026, 4, 17, tzinfo=UTC))
+
+    stable_report = build_report(
+        goal=GoalSpec(summary="renewal assist"),
+        constraints=ConstraintSet(),
+        scope=ScopeConfig(),
+        findings=[],
+        previous_state=state,
+    )
+    state = update_state_from_report(
+        state,
+        stable_report,
+        head_sha="safe-sha",
+        branch="main",
+        checked_at=datetime(2026, 4, 17, tzinfo=UTC),
+    )
+
+    drift_report = build_report(
+        goal=GoalSpec(summary="renewal assist"),
+        constraints=ConstraintSet(),
+        scope=ScopeConfig(),
+        findings=[
+            DriftFinding(
+                category="scope drift",
+                title="changed out-of-scope file src/shared/formatters/renewalTone.ts",
+                score=20,
+                rule="out_of_scope_file",
+                evidence=["src/shared/formatters/renewalTone.ts"],
+                explanation="scope drift",
+            ),
+            DriftFinding(
+                category="architectural drift",
+                title="shared/core file modified src/shared/formatters/renewalTone.ts",
+                score=15,
+                rule="shared_core_change",
+                evidence=["src/shared/formatters/renewalTone.ts"],
+                explanation="shared core drift",
+            ),
+        ],
+        previous_state=state,
+    )
+    state = update_state_from_report(
+        state,
+        drift_report,
+        head_sha="drift-sha",
+        branch="main",
+        checked_at=datetime(2026, 4, 17, tzinfo=UTC) + timedelta(minutes=4),
+    )
+
+    recovered_report = build_report(
+        goal=GoalSpec(summary="renewal assist"),
+        constraints=ConstraintSet(),
+        scope=ScopeConfig(),
+        findings=[],
+        previous_state=state,
+    )
+    state = update_state_from_report(
+        state,
+        recovered_report,
+        head_sha="recovered-sha",
+        branch="main",
+        checked_at=datetime(2026, 4, 17, tzinfo=UTC) + timedelta(minutes=8),
+    )
+
+    trajectory = build_session_trajectory(
+        repo_root="/tmp/repo",
+        repo_name="repo",
+        branch="main",
+        goal=GoalSpec(summary="renewal assist"),
+        state=state,
+    )
+
+    assert trajectory.recovery_window.status == "recovered"
+    assert trajectory.recovery_window.last_safe_checkpoint_index == 0
+    assert trajectory.recovery_window.drift_started_checkpoint_index == 1
+    assert trajectory.recovery_window.entered_after_safe_checkpoint == ["src/shared/formatters/renewalTone.ts"]
+    assert trajectory.recovery_window.rollback_surface == ["src/shared/formatters/renewalTone.ts"]

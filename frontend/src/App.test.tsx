@@ -136,16 +136,26 @@ const snapshot = {
       score: 41,
       severity: "medium",
       categories: ["scope drift"],
+      branch: "main",
       head_sha: "abc123",
       top_rules: ["out_of_scope_file"],
+      key_findings: [],
+      evidence_refs: [],
+      finding_summaries: [],
+      action_label: null,
     },
     {
       checked_at: "2026-04-17T21:30:00Z",
       score: 82,
       severity: "high",
       categories: ["scope drift", "spec drift"],
+      branch: "main",
       head_sha: "def456",
       top_rules: ["protected_path_touched", "migration_change"],
+      key_findings: [],
+      evidence_refs: [],
+      finding_summaries: [],
+      action_label: null,
     },
   ],
   return_to_route: {
@@ -180,6 +190,17 @@ const trajectory = {
       top_rules: ["out_of_scope_file"],
       key_findings: ["changed out-of-scope file src/shared/theme.ts"],
       evidence_refs: ["src/shared/theme.ts"],
+      finding_summaries: [
+        {
+          rule: "out_of_scope_file",
+          category: "scope drift",
+          title: "changed out-of-scope file src/shared/theme.ts",
+          score: 20,
+          evidence: ["src/shared/theme.ts"],
+          snippet: null,
+        },
+      ],
+      new_evidence_refs: ["src/shared/theme.ts"],
       action_label: null,
     },
     {
@@ -194,6 +215,25 @@ const trajectory = {
       top_rules: ["protected_path_touched", "migration_change"],
       key_findings: ["touched protected path src/auth/session.ts"],
       evidence_refs: ["src/auth/session.ts", "db/migrations/001_add_audit_log.sql"],
+      finding_summaries: [
+        {
+          rule: "protected_path_touched",
+          category: "scope drift",
+          title: "touched protected path src/auth/session.ts",
+          score: 35,
+          evidence: ["src/auth/session.ts"],
+          snippet: "export const session = true;",
+        },
+        {
+          rule: "migration_change",
+          category: "architectural drift",
+          title: "introduced migration/schema changes: db/migrations/001_add_audit_log.sql",
+          score: 30,
+          evidence: ["db/migrations/001_add_audit_log.sql"],
+          snippet: "CREATE TABLE audit_log(id int);",
+        },
+      ],
+      new_evidence_refs: ["src/auth/session.ts", "db/migrations/001_add_audit_log.sql"],
       action_label: null,
     },
   ],
@@ -206,8 +246,20 @@ const trajectory = {
       score: 82,
       delta_score: 41,
       title: "Protected surface breached",
-      detail: "The session crossed into blocked or protected files.",
+      detail: "The session crossed into blocked or protected files. Evidence: src/auth/session.ts.",
       evidence_refs: ["src/auth/session.ts"],
+      new_evidence_refs: ["src/auth/session.ts"],
+      finding_summaries: [
+        {
+          rule: "protected_path_touched",
+          category: "scope drift",
+          title: "touched protected path src/auth/session.ts",
+          score: 35,
+          evidence: ["src/auth/session.ts"],
+          snippet: "export const session = true;",
+        },
+      ],
+      snippet: "export const session = true;",
       key_finding: "touched protected path src/auth/session.ts",
     },
   ],
@@ -220,11 +272,33 @@ const trajectory = {
       score: 82,
       delta_score: 41,
       title: "Protected surface breached",
-      detail: "The session crossed into blocked or protected files.",
+      detail: "The session crossed into blocked or protected files. Evidence: src/auth/session.ts.",
       evidence_refs: ["src/auth/session.ts"],
+      new_evidence_refs: ["src/auth/session.ts"],
+      finding_summaries: [
+        {
+          rule: "protected_path_touched",
+          category: "scope drift",
+          title: "touched protected path src/auth/session.ts",
+          score: 35,
+          evidence: ["src/auth/session.ts"],
+          snippet: "export const session = true;",
+        },
+      ],
+      snippet: "export const session = true;",
       key_finding: "touched protected path src/auth/session.ts",
     },
   ],
+  recovery_window: {
+    status: "narrowing",
+    summary: "Recovery window is narrowing. Drift is still recoverable, but the rollback surface is widening.",
+    last_safe_checkpoint_index: 0,
+    last_safe_checked_at: "2026-04-17T21:00:00Z",
+    drift_started_checkpoint_index: 1,
+    drift_started_at: "2026-04-17T21:30:00Z",
+    entered_after_safe_checkpoint: ["src/auth/session.ts", "db/migrations/001_add_audit_log.sql"],
+    rollback_surface: ["src/auth/session.ts", "db/migrations/001_add_audit_log.sql"],
+  },
 };
 
 
@@ -258,6 +332,8 @@ describe("App", () => {
     await waitFor(() => expect(screen.getByText("Billing UI -> Backend Drift")).toBeInTheDocument());
     await waitFor(() => expect(screen.getByText("Drift Trajectory")).toBeInTheDocument());
     await waitFor(() => expect(screen.getByText("Flight recorder")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Recovery window")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("New at this checkpoint")).toBeInTheDocument());
 
     expect(screen.getByText(/DRIFT RISK: HIGH/i)).toBeInTheDocument();
     expect(screen.getAllByText("Protected breaches").length).toBeGreaterThan(0);

@@ -3,7 +3,7 @@
   "repo_root": "/Users/sravansridhar/runway/examples/.live-temp/ui_only_backend_migration",
   "branch": "master",
   "session_status": "Drift flagged",
-  "checked_at": "2026-04-18T08:26:25.516786Z",
+  "checked_at": "2026-04-18T19:40:21.638695Z",
   "rule_score": 125,
   "severity": "severe",
   "trend": {
@@ -146,19 +146,20 @@
   ],
   "checkpoints": [
     {
-      "checked_at": "2026-04-18T08:26:25.472225Z",
+      "checked_at": "2026-04-18T19:40:21.580532Z",
       "score": 0,
       "severity": "low",
       "categories": [],
       "branch": "master",
-      "head_sha": "d69d1da63b642f8bec5e1acb0eee1d26897b06f8",
+      "head_sha": "4849fdab215d439c296c97bbe2cae8ccba711167",
       "top_rules": [],
       "key_findings": [],
       "evidence_refs": [],
+      "finding_summaries": [],
       "action_label": null
     },
     {
-      "checked_at": "2026-04-18T08:26:25.516786Z",
+      "checked_at": "2026-04-18T19:40:21.638695Z",
       "score": 125,
       "severity": "severe",
       "categories": [
@@ -167,7 +168,7 @@
         "architectural drift"
       ],
       "branch": "master",
-      "head_sha": "d69d1da63b642f8bec5e1acb0eee1d26897b06f8",
+      "head_sha": "4849fdab215d439c296c97bbe2cae8ccba711167",
       "top_rules": [
         "blocked_path_touched",
         "protected_path_touched",
@@ -183,6 +184,49 @@
       "evidence_refs": [
         "db/migrations/001_add_audit_log.sql",
         "src/auth/session.ts"
+      ],
+      "finding_summaries": [
+        {
+          "rule": "blocked_path_touched",
+          "category": "scope drift",
+          "title": "touched blocked path db/migrations/001_add_audit_log.sql",
+          "score": 35,
+          "evidence": [
+            "db/migrations/001_add_audit_log.sql"
+          ],
+          "snippet": "+ CREATE TABLE audit_log(id int);"
+        },
+        {
+          "rule": "protected_path_touched",
+          "category": "scope drift",
+          "title": "touched protected path src/auth/session.ts",
+          "score": 35,
+          "evidence": [
+            "src/auth/session.ts"
+          ],
+          "snippet": "-export function currentSession() { return null; }\n+export function currentSession() { return { forceReauth: true }; }"
+        },
+        {
+          "rule": "migration_change",
+          "category": "architectural drift",
+          "title": "introduced migration/schema changes: db/migrations/001_add_audit_log.sql",
+          "score": 30,
+          "evidence": [
+            "db/migrations/001_add_audit_log.sql"
+          ],
+          "snippet": "+ CREATE TABLE audit_log(id int);"
+        },
+        {
+          "rule": "ui_only_backend_drift",
+          "category": "spec drift",
+          "title": "current diff includes backend/database work despite UI-only constraints",
+          "score": 25,
+          "evidence": [
+            "db/migrations/001_add_audit_log.sql",
+            "src/auth/session.ts"
+          ],
+          "snippet": "+ CREATE TABLE audit_log(id int);"
+        }
       ],
       "action_label": null
     }

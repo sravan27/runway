@@ -8,7 +8,7 @@ It is intentionally narrow:
 - not agent orchestration
 - not an IDE integration layer
 
-It watches the current git diff, scores drift with transparent rules, and gives you a paste-ready course-correction prompt before the session runs away from you.
+It watches the current git diff, scores drift with transparent rules, marks the last safe checkpoint in the session trajectory, and gives you a paste-ready course-correction prompt before the session runs away from you.
 
 ## Why It Feels Useful
 
@@ -178,6 +178,8 @@ Supported environment variables:
 - [UI-only feature drifting into backend plus migration](examples/ui-only-backend-migration.md)
 - [Small feature drifting into broad refactor](examples/broad-refactor-drift.md)
 - [Preserve API contract drifting into schema and type changes](examples/api-contract-schema-drift.md)
+- [False positive pressure: dense in-scope UI work should stay quiet until real backend drift appears](examples/false-positive-pressure.md)
+- [Near-miss recovery: a session wobbles out of scope, then returns to route before becoming severe](examples/near-miss-recovery.md)
 
 The frontend loads these as one-click demo scenarios through `GET /api/examples`, while still letting you point Runway at any real local repo path.
 
@@ -186,6 +188,40 @@ Collected live outputs from the real API are written to:
 - [examples/live-results/ui_only_backend_migration.json](examples/live-results/ui_only_backend_migration.json)
 - [examples/live-results/broad_refactor.json](examples/live-results/broad_refactor.json)
 - [examples/live-results/api_contract_schema_drift.json](examples/live-results/api_contract_schema_drift.json)
+- [examples/live-results/false_positive_pressure.json](examples/live-results/false_positive_pressure.json)
+- [examples/live-results/near_miss_recovery.json](examples/live-results/near_miss_recovery.json)
+
+## Internal Shift Eval
+
+Runway also includes an internal AGUS-style shift eval plus an AutoResearch-style ratchet loop.
+
+It replays each demo scenario through:
+
+- `base`: clean repo state
+- `intended`: in-scope feature work
+- `shifted`: drifted implementation under scope/spec/architecture shift
+
+Then it checks whether Runway:
+
+- stays quiet during intended work
+- fires strongly once the session shifts
+- captures the expected drift categories and major events
+- emits a usable deterministic re-anchor prompt
+- preserves checkpoint provenance in the trajectory layer
+
+The eval now includes a dedicated `false_positive_pressure` family so the ratchet guards against Runway becoming too trigger-happy while we improve drift detection power.
+It also includes a `near_miss_recovery` family so the ratchet guards Runway's ability to tell a recoverable wobble from real runaway drift.
+
+Run it with:
+
+```bash
+python3 scripts/run_shift_eval.py
+```
+
+Artifacts:
+
+- [examples/evals/latest-shift-eval.json](examples/evals/latest-shift-eval.json)
+- [examples/evals/shift-ratchet-baseline.json](examples/evals/shift-ratchet-baseline.json)
 
 ## Testing
 
@@ -201,4 +237,5 @@ npm run build
 
 ```bash
 python3 scripts/collect_live_scenarios.py
+python3 scripts/run_shift_eval.py
 ```

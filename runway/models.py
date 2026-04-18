@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 Severity = Literal["low", "medium", "high", "severe"]
 TrendStatus = Literal["improving", "unchanged", "worsening"]
 AccelerationStatus = Literal["baseline", "steady", "accelerating", "slowing"]
+RecoveryWindowStatus = Literal["not_started", "open", "narrowing", "closed", "recovered"]
 
 
 class GoalSpec(BaseModel):
@@ -88,6 +89,15 @@ class DriftFinding(BaseModel):
     snippet: str | None = None
 
 
+class CheckpointFindingSummary(BaseModel):
+    rule: str = ""
+    category: str
+    title: str
+    score: int
+    evidence: list[str] = Field(default_factory=list)
+    snippet: str | None = None
+
+
 class SemanticEvaluation(BaseModel):
     semantic_score: int
     likely_drift_type: str
@@ -135,11 +145,12 @@ class StateCheckpoint(BaseModel):
     top_rules: list[str] = Field(default_factory=list)
     key_findings: list[str] = Field(default_factory=list)
     evidence_refs: list[str] = Field(default_factory=list)
+    finding_summaries: list[CheckpointFindingSummary] = Field(default_factory=list)
     action_label: str | None = None
 
 
 class RunwayState(BaseModel):
-    version: int = 2
+    version: int = 3
     created_at: datetime
     last_checked_at: datetime | None = None
     last_head_sha: str | None = None
@@ -225,6 +236,8 @@ class TrajectoryCheckpoint(BaseModel):
     top_rules: list[str] = Field(default_factory=list)
     key_findings: list[str] = Field(default_factory=list)
     evidence_refs: list[str] = Field(default_factory=list)
+    finding_summaries: list[CheckpointFindingSummary] = Field(default_factory=list)
+    new_evidence_refs: list[str] = Field(default_factory=list)
     action_label: str | None = None
 
 
@@ -245,7 +258,21 @@ class TrajectoryEvent(BaseModel):
     title: str
     detail: str
     evidence_refs: list[str] = Field(default_factory=list)
+    new_evidence_refs: list[str] = Field(default_factory=list)
+    finding_summaries: list[CheckpointFindingSummary] = Field(default_factory=list)
+    snippet: str | None = None
     key_finding: str | None = None
+
+
+class RecoveryWindow(BaseModel):
+    status: RecoveryWindowStatus = "not_started"
+    summary: str = ""
+    last_safe_checkpoint_index: int | None = None
+    last_safe_checked_at: datetime | None = None
+    drift_started_checkpoint_index: int | None = None
+    drift_started_at: datetime | None = None
+    entered_after_safe_checkpoint: list[str] = Field(default_factory=list)
+    rollback_surface: list[str] = Field(default_factory=list)
 
 
 class SessionTrajectory(BaseModel):
@@ -261,6 +288,7 @@ class SessionTrajectory(BaseModel):
     checkpoints: list[TrajectoryCheckpoint] = Field(default_factory=list)
     events: list[TrajectoryEvent] = Field(default_factory=list)
     major_events: list[TrajectoryEvent] = Field(default_factory=list)
+    recovery_window: RecoveryWindow = Field(default_factory=RecoveryWindow)
 
 
 class SessionSummary(BaseModel):

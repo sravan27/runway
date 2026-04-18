@@ -2,6 +2,7 @@ export type TrendStatus = "improving" | "unchanged" | "worsening";
 export type RiskLevel = "low" | "medium" | "high" | "severe";
 export type Tone = "critical" | "warning" | "neutral";
 export type AccelerationStatus = "baseline" | "steady" | "accelerating" | "slowing";
+export type RecoveryWindowStatus = "not_started" | "open" | "narrowing" | "closed" | "recovered";
 
 export type TrendComparison = {
   status: TrendStatus;
@@ -18,6 +19,15 @@ export type EvidenceItem = {
   detail: string;
   snippet: string | null;
   score: number;
+};
+
+export type CheckpointFindingSummary = {
+  rule: string;
+  category: string;
+  title: string;
+  score: number;
+  evidence: string[];
+  snippet: string | null;
 };
 
 export type EvidenceGroup = {
@@ -45,6 +55,7 @@ export type StateCheckpoint = {
   top_rules: string[];
   key_findings: string[];
   evidence_refs: string[];
+  finding_summaries: CheckpointFindingSummary[];
   action_label: string | null;
 };
 
@@ -173,6 +184,8 @@ export type TrajectoryCheckpoint = {
   top_rules: string[];
   key_findings: string[];
   evidence_refs: string[];
+  finding_summaries: CheckpointFindingSummary[];
+  new_evidence_refs: string[];
   action_label: string | null;
 };
 
@@ -192,6 +205,9 @@ export type TrajectoryEvent = {
   title: string;
   detail: string;
   evidence_refs: string[];
+  new_evidence_refs: string[];
+  finding_summaries: CheckpointFindingSummary[];
+  snippet: string | null;
   key_finding: string | null;
 };
 
@@ -208,4 +224,14 @@ export type SessionTrajectory = {
   checkpoints: TrajectoryCheckpoint[];
   events: TrajectoryEvent[];
   major_events: TrajectoryEvent[];
+  recovery_window: {
+    status: RecoveryWindowStatus;
+    summary: string;
+    last_safe_checkpoint_index: number | null;
+    last_safe_checked_at: string | null;
+    drift_started_checkpoint_index: number | null;
+    drift_started_at: string | null;
+    entered_after_safe_checkpoint: string[];
+    rollback_surface: string[];
+  };
 };

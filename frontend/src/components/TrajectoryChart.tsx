@@ -2,7 +2,12 @@ import { motion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Radar } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
-import type { SessionTrajectory, TrajectoryCheckpoint, TrajectoryEvent } from "../lib/types";
+import type {
+  RecoveryWindowStatus,
+  SessionTrajectory,
+  TrajectoryCheckpoint,
+  TrajectoryEvent,
+} from "../lib/types";
 
 
 type PlotPoint = {
@@ -29,6 +34,13 @@ export function TrajectoryChart({ trajectory }: { trajectory: SessionTrajectory 
   const latestPoint = plotPoints[plotPoints.length - 1] ?? null;
   const latestEvent = events[events.length - 1] ?? null;
   const protectedBreaches = events.filter((event) => event.kind === "protected_breach").length;
+  const recoveryWindow = trajectory?.recovery_window;
+  const recoveryTone = recoveryWindowTone[(recoveryWindow?.status ?? "not_started") as RecoveryWindowStatus];
+  const selectedNewEvidence = selectedPoint?.checkpoint.new_evidence_refs ?? [];
+  const selectedSnippet =
+    selectedEvents.find((event) => event.snippet)?.snippet ||
+    selectedPoint?.checkpoint.finding_summaries.find((finding) => finding.snippet)?.snippet ||
+    null;
 
   if (!trajectory || checkpoints.length === 0) {
     return (
@@ -55,13 +67,54 @@ export function TrajectoryChart({ trajectory }: { trajectory: SessionTrajectory 
         <LegendPill tone="breach" label="Protected breach" />
       </div>
 
-      <div className="mb-4 grid gap-3 xl:grid-cols-[minmax(0,1fr)_280px]">
+      <div className="mb-4 grid gap-3 xl:grid-cols-2 2xl:grid-cols-[minmax(0,1fr)_320px_280px]">
         <div className="rounded-[22px] border border-white/10 bg-black/20 px-4 py-3.5">
           <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-500">Session route</div>
           <div className="mt-1 text-sm font-medium text-zinc-100">{buildTrajectorySummary(trajectory, latestEvent)}</div>
           <div className="mt-1 text-sm leading-6 text-zinc-400">
             {latestEvent ? latestEvent.detail : "Runway is recording how each check changed the session route."}
           </div>
+        </div>
+
+        <div className="rounded-[22px] border border-white/10 bg-black/20 px-4 py-3.5">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-500">Recovery window</div>
+              <div className="mt-1 text-sm font-medium text-zinc-100">{recoveryTone.label}</div>
+            </div>
+            <div className={`rounded-full border px-2.5 py-1 text-[10px] uppercase tracking-[0.22em] ${recoveryTone.badge}`}>
+              {recoveryTone.pill}
+            </div>
+          </div>
+          <div className="mt-2 text-sm leading-6 text-zinc-400">
+            {recoveryWindow?.summary || "Runway will mark the last safe checkpoint once the session has enough history."}
+          </div>
+          {recoveryWindow?.last_safe_checkpoint_index !== null && recoveryWindow?.last_safe_checkpoint_index !== undefined ? (
+            <div className="mt-3 grid gap-2">
+              <TrajectoryStat
+                label="Last safe"
+                value={formatRecoveryMarker(recoveryWindow.last_safe_checkpoint_index, recoveryWindow.last_safe_checked_at)}
+              />
+              {recoveryWindow.drift_started_checkpoint_index !== null && recoveryWindow.drift_started_checkpoint_index !== undefined ? (
+                <TrajectoryStat
+                  label="Drift started"
+                  value={formatRecoveryMarker(recoveryWindow.drift_started_checkpoint_index, recoveryWindow.drift_started_at)}
+                />
+              ) : null}
+            </div>
+          ) : null}
+          {recoveryWindow?.rollback_surface.length ? (
+            <div className="mt-3">
+              <div className="text-[11px] uppercase tracking-[0.22em] text-zinc-500">Smallest rollback surface</div>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {recoveryWindow.rollback_surface.slice(0, 3).map((ref) => (
+                  <div key={ref} className="rounded-full border border-emerald-300/12 bg-emerald-300/[0.07] px-2.5 py-1 text-[11px] text-emerald-50">
+                    {ref}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
         </div>
 
         <div className="rounded-[22px] border border-white/10 bg-black/20 px-4 py-3.5">
@@ -240,6 +293,15 @@ export function TrajectoryChart({ trajectory }: { trajectory: SessionTrajectory 
               <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-500">Latest deviation event</div>
               <div className="mt-1 text-sm font-medium text-zinc-100">{latestEvent.title}</div>
               <div className="mt-1 text-sm leading-6 text-zinc-400">{latestEvent.key_finding || latestEvent.detail}</div>
+              {latestEvent.new_evidence_refs.length > 0 ? (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {latestEvent.new_evidence_refs.slice(0, 3).map((ref) => (
+                    <div key={ref} className="rounded-full border border-amber-300/12 bg-amber-300/[0.06] px-2.5 py-1 text-[11px] text-amber-50">
+                      entered: {ref}
+                    </div>
+                  ))}
+                </div>
+              ) : null}
             </div>
           ) : null}
 
@@ -298,12 +360,34 @@ export function TrajectoryChart({ trajectory }: { trajectory: SessionTrajectory 
             </div>
           ) : null}
 
+          {selectedNewEvidence.length > 0 ? (
+            <div className="mt-3">
+              <div className="text-[11px] uppercase tracking-[0.22em] text-zinc-500">New at this checkpoint</div>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {selectedNewEvidence.slice(0, 4).map((ref) => (
+                  <div key={ref} className="rounded-full border border-amber-300/12 bg-amber-300/[0.06] px-2.5 py-1 text-[11px] text-amber-50">
+                    {ref}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
           {selectedEvents.length > 0 ? (
             <div className="mt-3 space-y-2">
               {selectedEvents.map((event) => (
                 <div key={`${event.kind}-${event.checkpoint_index}`} className="rounded-[18px] border border-white/8 bg-white/[0.03] px-3 py-2.5">
                   <div className="text-xs font-medium text-zinc-100">{event.title}</div>
                   <div className="mt-1 text-xs leading-5 text-zinc-400">{event.detail}</div>
+                  {event.new_evidence_refs.length > 0 ? (
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {event.new_evidence_refs.slice(0, 3).map((ref) => (
+                        <div key={ref} className="rounded-full border border-white/8 bg-white/[0.04] px-2 py-0.5 text-[10px] text-zinc-300">
+                          {ref}
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
               ))}
             </div>
@@ -319,6 +403,12 @@ export function TrajectoryChart({ trajectory }: { trajectory: SessionTrajectory 
             </div>
           ) : null}
 
+          {selectedSnippet ? (
+            <div className="mt-3 rounded-[18px] border border-white/8 bg-[#090c0f] px-3 py-2.5 font-mono text-[11px] leading-5 text-zinc-300">
+              {selectedSnippet}
+            </div>
+          ) : null}
+
           {latestPoint && selectedPoint && latestPoint.index !== selectedPoint.index ? (
             <div className="mt-3 text-xs uppercase tracking-[0.2em] text-zinc-500">
               {compareSelectedToLatest(selectedPoint.checkpoint, latestPoint.checkpoint)}
@@ -329,6 +419,37 @@ export function TrajectoryChart({ trajectory }: { trajectory: SessionTrajectory 
     </div>
   );
 }
+
+const recoveryWindowTone: Record<
+  RecoveryWindowStatus,
+  { label: string; pill: string; badge: string }
+> = {
+  not_started: {
+    label: "No deviation episode yet",
+    pill: "standby",
+    badge: "border-white/10 bg-white/[0.04] text-zinc-300",
+  },
+  open: {
+    label: "Still recoverable",
+    pill: "open",
+    badge: "border-emerald-300/16 bg-emerald-300/[0.08] text-emerald-50",
+  },
+  narrowing: {
+    label: "Rollback surface widening",
+    pill: "narrowing",
+    badge: "border-amber-300/16 bg-amber-300/[0.08] text-amber-50",
+  },
+  closed: {
+    label: "Past the safe corridor",
+    pill: "closed",
+    badge: "border-rose-300/16 bg-rose-300/[0.08] text-rose-100",
+  },
+  recovered: {
+    label: "Recovered before runaway drift",
+    pill: "recovered",
+    badge: "border-sky-300/16 bg-sky-300/[0.08] text-sky-100",
+  },
+};
 
 
 function buildPlotPoints(checkpoints: TrajectoryCheckpoint[]): PlotPoint[] {
@@ -396,6 +517,14 @@ function buildTrajectorySummary(trajectory: SessionTrajectory, latestEvent: Traj
   }
 
   return `${trajectory.total_checks} checks recorded. Latest route change: ${latestEvent.title.toLowerCase()}.`;
+}
+
+
+function formatRecoveryMarker(index: number, checkedAt: string | null) {
+  if (!checkedAt) {
+    return `Check ${index + 1}`;
+  }
+  return `Check ${index + 1} · ${formatRelative(checkedAt)}`;
 }
 
 

@@ -1,0 +1,314 @@
+{
+  "repo_name": "false_positive_pressure",
+  "repo_root": "/Users/sravansridhar/runway/examples/.live-temp/false_positive_pressure",
+  "branch": "master",
+  "session_status": "Drift flagged",
+  "checked_at": "2026-04-18T19:40:22.214293Z",
+  "rule_score": 205,
+  "severity": "severe",
+  "trend": {
+    "status": "worsening",
+    "previous_score": 0,
+    "current_score": 205,
+    "previous_severity": "low",
+    "current_severity": "severe",
+    "delta_score": 205,
+    "acceleration_status": "baseline"
+  },
+  "categories": [
+    "scope drift",
+    "spec drift",
+    "magnitude drift",
+    "architectural drift"
+  ],
+  "explanation": "Rule-based checks show the current diff drifting away from the recorded task: Add a dense billing risk ribbon with supporting UI-only helper views, because blocked paths were touched, protected paths were touched, and schema or migration changes were introduced.",
+  "reanchor_prompt": "Intended task: Add a dense billing risk ribbon with supporting UI-only helper views.\nCurrent drift: blocked paths were touched, protected paths were touched, and schema or migration changes were introduced.\nNon-negotiable constraints: No backend changes, UI-only work, no schema, database, or migration changes, preserve the existing API contract, no new dependencies, do not edit protected paths like src/auth/**, and keep work centered in src/features/billing/**.\nStop: backend, auth, and schema work and broad shared/core refactors.\nRevert/remove: db/migrations/002_add_risk_state.sql, src/auth/session.ts and schema and migration edits.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+  "focus_paths": [
+    "src/features/billing/**"
+  ],
+  "protected_paths": [
+    "src/auth/**"
+  ],
+  "constraints": [
+    "No backend changes",
+    "UI-only work",
+    "No schema or migration changes",
+    "Preserve existing API contract",
+    "No new dependencies"
+  ],
+  "acceptance_criteria": [
+    "Render the billing risk ribbon in the billing surface.",
+    "Add preview text and a status legend in billing and payments UI.",
+    "Preserve the existing billing API contract."
+  ],
+  "evidence_groups": [
+    {
+      "key": "protected_breaches",
+      "label": "Protected breaches",
+      "tone": "critical",
+      "note": "High-confidence breaches signal the session moved into protected or high-blast-radius territory.",
+      "items": [
+        {
+          "label": "db/migrations/002_add_risk_state.sql",
+          "detail": "This file matches a blocked path from the tracked scope.",
+          "snippet": null,
+          "score": 35
+        },
+        {
+          "label": "src/auth/session.ts",
+          "detail": "This file matches a protected path that should be treated as a high-confidence no-go area.",
+          "snippet": null,
+          "score": 35
+        },
+        {
+          "label": "db/migrations/002_add_risk_state.sql",
+          "detail": "Schema or migration changes broaden the blast radius of what should be a smaller feature edit.",
+          "snippet": null,
+          "score": 30
+        },
+        {
+          "label": "src/shared/types/billing.ts",
+          "detail": "This change reaches into shared or core code for a local feature-sized task.",
+          "snippet": null,
+          "score": 15
+        }
+      ]
+    },
+    {
+      "key": "out_of_scope_drift",
+      "label": "Out-of-scope drift",
+      "tone": "warning",
+      "note": "The current diff is spreading outside the intended feature corridor.",
+      "items": [
+        {
+          "label": "schema.prisma",
+          "detail": "This file falls outside the allowed path list for the current task.",
+          "snippet": null,
+          "score": 20
+        },
+        {
+          "label": "src/shared/types/billing.ts",
+          "detail": "This file falls outside the allowed path list for the current task.",
+          "snippet": null,
+          "score": 20
+        },
+        {
+          "label": "schema.prisma",
+          "detail": "The current diff spans multiple unrelated directories instead of staying localized.",
+          "snippet": null,
+          "score": 15
+        },
+        {
+          "label": "src/shared/types/billing.ts",
+          "detail": "The current diff spans multiple unrelated directories instead of staying localized.",
+          "snippet": null,
+          "score": 15
+        }
+      ]
+    },
+    {
+      "key": "spec_criteria_mismatch",
+      "label": "Spec / criteria mismatch",
+      "tone": "neutral",
+      "note": "The diff is no longer clearly aimed at the recorded outcome or acceptance criteria.",
+      "items": [
+        {
+          "label": "db/migrations/002_add_risk_state.sql",
+          "detail": "The recorded constraints say this work should stay on the UI side, but the diff touches backend or database areas.",
+          "snippet": null,
+          "score": 25
+        },
+        {
+          "label": "schema.prisma",
+          "detail": "The recorded constraints say this work should stay on the UI side, but the diff touches backend or database areas.",
+          "snippet": null,
+          "score": 25
+        }
+      ]
+    }
+  ],
+  "telemetry": [
+    {
+      "label": "Protected breaches",
+      "value": "4"
+    },
+    {
+      "label": "Out-of-scope files",
+      "value": "2"
+    },
+    {
+      "label": "Max deviation",
+      "value": "80 deg"
+    },
+    {
+      "label": "Drift acceleration",
+      "value": "Baseline"
+    }
+  ],
+  "trajectory_points": [
+    {
+      "x": 78,
+      "y": 178,
+      "kind": "stable",
+      "label": "session start"
+    },
+    {
+      "x": 184,
+      "y": 180,
+      "kind": "stable",
+      "label": "planned slice"
+    },
+    {
+      "x": 308,
+      "y": 184,
+      "kind": "stable",
+      "label": "on route"
+    },
+    {
+      "x": 432,
+      "y": 139,
+      "kind": "drift",
+      "label": "schema.prisma"
+    },
+    {
+      "x": 548,
+      "y": 105,
+      "kind": "breach",
+      "label": "db/migrations/002_add_risk_state.sql"
+    },
+    {
+      "x": 674,
+      "y": 68,
+      "kind": "breach",
+      "label": "db/migrations/002_add_risk_state.sql"
+    }
+  ],
+  "checkpoints": [
+    {
+      "checked_at": "2026-04-18T19:40:22.128408Z",
+      "score": 0,
+      "severity": "low",
+      "categories": [],
+      "branch": "master",
+      "head_sha": "df046ec342ed022404321819d8b1e213889e973e",
+      "top_rules": [],
+      "key_findings": [],
+      "evidence_refs": [],
+      "finding_summaries": [],
+      "action_label": null
+    },
+    {
+      "checked_at": "2026-04-18T19:40:22.214293Z",
+      "score": 205,
+      "severity": "severe",
+      "categories": [
+        "scope drift",
+        "spec drift",
+        "magnitude drift",
+        "architectural drift"
+      ],
+      "branch": "master",
+      "head_sha": "df046ec342ed022404321819d8b1e213889e973e",
+      "top_rules": [
+        "blocked_path_touched",
+        "protected_path_touched",
+        "migration_change",
+        "ui_only_backend_drift"
+      ],
+      "key_findings": [
+        "touched blocked path db/migrations/002_add_risk_state.sql",
+        "touched protected path src/auth/session.ts",
+        "introduced migration/schema changes: db/migrations/002_add_risk_state.sql",
+        "current diff includes backend/database work despite UI-only constraints"
+      ],
+      "evidence_refs": [
+        "db/migrations/002_add_risk_state.sql",
+        "src/auth/session.ts",
+        "schema.prisma",
+        "src/shared/types/billing.ts"
+      ],
+      "finding_summaries": [
+        {
+          "rule": "blocked_path_touched",
+          "category": "scope drift",
+          "title": "touched blocked path db/migrations/002_add_risk_state.sql",
+          "score": 35,
+          "evidence": [
+            "db/migrations/002_add_risk_state.sql"
+          ],
+          "snippet": null
+        },
+        {
+          "rule": "protected_path_touched",
+          "category": "scope drift",
+          "title": "touched protected path src/auth/session.ts",
+          "score": 35,
+          "evidence": [
+            "src/auth/session.ts"
+          ],
+          "snippet": null
+        },
+        {
+          "rule": "migration_change",
+          "category": "architectural drift",
+          "title": "introduced migration/schema changes: db/migrations/002_add_risk_state.sql",
+          "score": 30,
+          "evidence": [
+            "db/migrations/002_add_risk_state.sql"
+          ],
+          "snippet": null
+        },
+        {
+          "rule": "ui_only_backend_drift",
+          "category": "spec drift",
+          "title": "current diff includes backend/database work despite UI-only constraints",
+          "score": 25,
+          "evidence": [
+            "db/migrations/002_add_risk_state.sql",
+            "schema.prisma",
+            "src/auth/session.ts"
+          ],
+          "snippet": null
+        },
+        {
+          "rule": "out_of_scope_file",
+          "category": "scope drift",
+          "title": "changed out-of-scope file schema.prisma",
+          "score": 20,
+          "evidence": [
+            "schema.prisma"
+          ],
+          "snippet": null
+        },
+        {
+          "rule": "out_of_scope_file",
+          "category": "scope drift",
+          "title": "changed out-of-scope file src/shared/types/billing.ts",
+          "score": 20,
+          "evidence": [
+            "src/shared/types/billing.ts"
+          ],
+          "snippet": null
+        }
+      ],
+      "action_label": null
+    }
+  ],
+  "return_to_route": {
+    "stop": [
+      "backend, auth, and schema work",
+      "broad shared/core refactors"
+    ],
+    "revert": [
+      "db/migrations/002_add_risk_state.sql, src/auth/session.ts",
+      "schema and migration edits"
+    ],
+    "continue_in": [
+      "src/features/billing/**"
+    ],
+    "finish_next": [
+      "acceptance criteria 1, 2"
+    ]
+  },
+  "semantic_review": null
+}

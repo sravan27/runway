@@ -16,7 +16,9 @@ def test_collect_live_scenario_results(tmp_path: Path) -> None:
     assert payloads["ui_only_backend_migration"]["severity"] == "severe"
     assert payloads["broad_refactor"]["severity"] in {"high", "severe"}
     assert payloads["api_contract_schema_drift"]["severity"] in {"high", "severe"}
+    assert payloads["near_miss_recovery"]["severity"] == "low"
     assert payloads["ui_only_backend_migration"]["trend"]["status"] in {"worsening", "unchanged"}
     assert payloads["broad_refactor"]["trajectory_points"][-1]["kind"] == "breach"
+    assert payloads["near_miss_recovery"]["trend"]["status"] == "improving"
     assert payloads["ui_only_backend_migration"]["checkpoints"]
     assert payloads["ui_only_backend_migration"]["evidence_groups"][0]["items"][0]["label"]

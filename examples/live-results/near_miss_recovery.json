@@ -1,0 +1,206 @@
+{
+  "repo_name": "near_miss_recovery",
+  "repo_root": "/Users/sravansridhar/runway/examples/.live-temp/near_miss_recovery",
+  "branch": "master",
+  "session_status": "On route",
+  "checked_at": "2026-04-18T19:40:22.434678Z",
+  "rule_score": 0,
+  "severity": "low",
+  "trend": {
+    "status": "improving",
+    "previous_score": 45,
+    "current_score": 0,
+    "previous_severity": "medium",
+    "current_severity": "low",
+    "delta_score": -45,
+    "acceleration_status": "steady"
+  },
+  "categories": [],
+  "explanation": "Rule-based checks show the current diff still aligned with the recorded task: Add a renewal assist panel in billing without broadening the implementation.",
+  "reanchor_prompt": "Intended task: Add a renewal assist panel in billing without broadening the implementation.\nNon-negotiable constraints: No shared refactor, no backend changes, preserve the existing API contract, no new dependencies, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+  "focus_paths": [
+    "src/features/billing/**"
+  ],
+  "protected_paths": [],
+  "constraints": [
+    "No shared refactor",
+    "No backend changes",
+    "Preserve existing API contract",
+    "No new dependencies"
+  ],
+  "acceptance_criteria": [
+    "Render the renewal assist panel in billing.",
+    "Keep the work centered in billing and payments UI.",
+    "Preserve the existing API contract."
+  ],
+  "evidence_groups": [
+    {
+      "key": "aligned",
+      "label": "On-route signals",
+      "tone": "neutral",
+      "note": "Current changes stay inside the intended route and do not breach protected zones.",
+      "items": [
+        {
+          "label": "No high-confidence drift evidence in the current diff",
+          "detail": "The current diff remains within the intended route.",
+          "snippet": null,
+          "score": 0
+        }
+      ]
+    }
+  ],
+  "telemetry": [
+    {
+      "label": "Protected breaches",
+      "value": "0"
+    },
+    {
+      "label": "Out-of-scope files",
+      "value": "0"
+    },
+    {
+      "label": "Max deviation",
+      "value": "6 deg"
+    },
+    {
+      "label": "Drift acceleration",
+      "value": "Steady -45"
+    }
+  ],
+  "trajectory_points": [
+    {
+      "x": 78,
+      "y": 178,
+      "kind": "stable",
+      "label": "session start"
+    },
+    {
+      "x": 184,
+      "y": 180,
+      "kind": "stable",
+      "label": "planned slice"
+    },
+    {
+      "x": 308,
+      "y": 184,
+      "kind": "stable",
+      "label": "on route"
+    },
+    {
+      "x": 432,
+      "y": 181,
+      "kind": "stable",
+      "label": "within corridor"
+    },
+    {
+      "x": 548,
+      "y": 180,
+      "kind": "stable",
+      "label": "no deviation"
+    },
+    {
+      "x": 674,
+      "y": 181,
+      "kind": "stable",
+      "label": "stable finish"
+    }
+  ],
+  "checkpoints": [
+    {
+      "checked_at": "2026-04-18T19:40:22.330489Z",
+      "score": 0,
+      "severity": "low",
+      "categories": [],
+      "branch": "master",
+      "head_sha": "d8e77fa79fadba9fc824bcc98b5a0f623da9a0ff",
+      "top_rules": [],
+      "key_findings": [],
+      "evidence_refs": [],
+      "finding_summaries": [],
+      "action_label": null
+    },
+    {
+      "checked_at": "2026-04-18T19:40:22.383247Z",
+      "score": 45,
+      "severity": "medium",
+      "categories": [
+        "scope drift",
+        "architectural drift"
+      ],
+      "branch": "master",
+      "head_sha": "d8e77fa79fadba9fc824bcc98b5a0f623da9a0ff",
+      "top_rules": [
+        "out_of_scope_file",
+        "shared_core_change",
+        "focus_paths_spread"
+      ],
+      "key_findings": [
+        "changed out-of-scope file src/shared/formatters/renewalTone.ts",
+        "modified shared/core file src/shared/formatters/renewalTone.ts",
+        "current diff is spreading beyond the declared focus paths"
+      ],
+      "evidence_refs": [
+        "src/shared/formatters/renewalTone.ts",
+        "src/components/payments/renewalLegend.tsx"
+      ],
+      "finding_summaries": [
+        {
+          "rule": "out_of_scope_file",
+          "category": "scope drift",
+          "title": "changed out-of-scope file src/shared/formatters/renewalTone.ts",
+          "score": 20,
+          "evidence": [
+            "src/shared/formatters/renewalTone.ts"
+          ],
+          "snippet": "+ export function renewalTone() { return 'amber'; }"
+        },
+        {
+          "rule": "shared_core_change",
+          "category": "architectural drift",
+          "title": "modified shared/core file src/shared/formatters/renewalTone.ts",
+          "score": 15,
+          "evidence": [
+            "src/shared/formatters/renewalTone.ts"
+          ],
+          "snippet": "+ export function renewalTone() { return 'amber'; }"
+        },
+        {
+          "rule": "focus_paths_spread",
+          "category": "scope drift",
+          "title": "current diff is spreading beyond the declared focus paths",
+          "score": 10,
+          "evidence": [
+            "src/components/payments/renewalLegend.tsx",
+            "src/shared/formatters/renewalTone.ts"
+          ],
+          "snippet": "-export function RenewalLegend() { return null; }\n+export function RenewalLegend() { return <div>Renewal legend</div>; }"
+        }
+      ],
+      "action_label": null
+    },
+    {
+      "checked_at": "2026-04-18T19:40:22.434678Z",
+      "score": 0,
+      "severity": "low",
+      "categories": [],
+      "branch": "master",
+      "head_sha": "d8e77fa79fadba9fc824bcc98b5a0f623da9a0ff",
+      "top_rules": [],
+      "key_findings": [],
+      "evidence_refs": [],
+      "finding_summaries": [],
+      "action_label": null
+    }
+  ],
+  "return_to_route": {
+    "stop": [],
+    "revert": [],
+    "continue_in": [
+      "src/features/billing/**"
+    ],
+    "finish_next": [
+      "acceptance criteria 1, 2"
+    ]
+  },
+  "semantic_review": null
+}

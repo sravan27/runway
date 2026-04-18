@@ -115,6 +115,10 @@ forbid_new_dependencies: true
     assert trajectory["total_checks"] >= 1
     assert trajectory["checkpoints"][-1]["branch"] == trajectory["branch"]
     assert trajectory["major_events"]
+    assert "finding_summaries" in trajectory["checkpoints"][-1]
+    assert "new_evidence_refs" in trajectory["major_events"][-1]
+    assert trajectory["recovery_window"]["status"] in {"narrowing", "closed", "open", "recovered", "not_started"}
+    assert "rollback_surface" in trajectory["recovery_window"]
 
 
 def test_api_examples_returns_live_scenarios() -> None:

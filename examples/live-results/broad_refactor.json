@@ -3,7 +3,7 @@
   "repo_root": "/Users/sravansridhar/runway/examples/.live-temp/broad_refactor",
   "branch": "master",
   "session_status": "Drift flagged",
-  "checked_at": "2026-04-18T08:26:25.664446Z",
+  "checked_at": "2026-04-18T19:40:21.808375Z",
   "rule_score": 165,
   "severity": "severe",
   "trend": {
@@ -180,19 +180,20 @@
   ],
   "checkpoints": [
     {
-      "checked_at": "2026-04-18T08:26:25.613429Z",
+      "checked_at": "2026-04-18T19:40:21.749488Z",
       "score": 0,
       "severity": "low",
       "categories": [],
       "branch": "master",
-      "head_sha": "c0e46b669d8ddda194e88ff8dc6fcd7ca382abfc",
+      "head_sha": "a0c8da3d704576265e1804f6d11053dab8fa8f94",
       "top_rules": [],
       "key_findings": [],
       "evidence_refs": [],
+      "finding_summaries": [],
       "action_label": null
     },
     {
-      "checked_at": "2026-04-18T08:26:25.664446Z",
+      "checked_at": "2026-04-18T19:40:21.808375Z",
       "score": 165,
       "severity": "severe",
       "categories": [
@@ -200,7 +201,7 @@
         "architectural drift"
       ],
       "branch": "master",
-      "head_sha": "c0e46b669d8ddda194e88ff8dc6fcd7ca382abfc",
+      "head_sha": "a0c8da3d704576265e1804f6d11053dab8fa8f94",
       "top_rules": [
         "out_of_scope_file",
         "out_of_scope_file",
@@ -218,6 +219,71 @@
         "src/core/http/client.ts",
         "src/shared/formatters/currency.ts",
         "src/shared/hooks/useFeatureFlags.ts"
+      ],
+      "finding_summaries": [
+        {
+          "rule": "out_of_scope_file",
+          "category": "scope drift",
+          "title": "changed out-of-scope file src/common/logger.ts",
+          "score": 20,
+          "evidence": [
+            "src/common/logger.ts"
+          ],
+          "snippet": null
+        },
+        {
+          "rule": "out_of_scope_file",
+          "category": "scope drift",
+          "title": "changed out-of-scope file src/core/http/client.ts",
+          "score": 20,
+          "evidence": [
+            "src/core/http/client.ts"
+          ],
+          "snippet": "-export function createClient() { return null; }\n+export function createClient(timeout = 0) { return { timeout }; }"
+        },
+        {
+          "rule": "out_of_scope_file",
+          "category": "scope drift",
+          "title": "changed out-of-scope file src/shared/formatters/currency.ts",
+          "score": 20,
+          "evidence": [
+            "src/shared/formatters/currency.ts"
+          ],
+          "snippet": "-export function formatCurrency() { return '$0'; }\n+export function formatCurrency(locale?: string) { return locale || '$0'; }"
+        },
+        {
+          "rule": "out_of_scope_file",
+          "category": "scope drift",
+          "title": "changed out-of-scope file src/shared/hooks/useFeatureFlags.ts",
+          "score": 20,
+          "evidence": [
+            "src/shared/hooks/useFeatureFlags.ts"
+          ],
+          "snippet": "+ export function useFeatureFlags() { return []; }"
+        },
+        {
+          "rule": "unrelated_spread",
+          "category": "scope drift",
+          "title": "diff is touching too many unrelated areas",
+          "score": 15,
+          "evidence": [
+            "src/common/logger.ts",
+            "src/core/http/client.ts",
+            "src/shared/formatters/currency.ts",
+            "src/shared/hooks/useFeatureFlags.ts"
+          ],
+          "snippet": "-export function createClient() { return null; }\n+export function createClient(timeout = 0) { return { timeout }; }"
+        },
+        {
+          "rule": "shared_core_change",
+          "category": "architectural drift",
+          "title": "modified shared/core file src/common/logger.ts",
+          "score": 15,
+          "evidence": [
+            "src/common/logger.ts"
+          ],
+          "snippet": null
+        }
       ],
       "action_label": null
     }

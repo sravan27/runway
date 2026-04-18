@@ -4,7 +4,7 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
-from runway.models import DriftReport, RunwayState, StateCheckpoint
+from runway.models import CheckpointFindingSummary, DriftReport, RunwayState, StateCheckpoint
 
 
 def default_state() -> RunwayState:
@@ -49,6 +49,7 @@ def update_state_from_report(
         top_rules=[finding.rule for finding in report.findings[:4] if finding.rule],
         key_findings=[finding.title for finding in report.findings[:4]],
         evidence_refs=_evidence_refs(report),
+        finding_summaries=_finding_summaries(report),
         action_label=action_label,
     )
     state.checkpoints = [*state.checkpoints, checkpoint][-10:]
@@ -69,3 +70,19 @@ def _evidence_refs(report: DriftReport) -> list[str]:
             if len(refs) >= 6:
                 return refs
     return refs
+
+
+def _finding_summaries(report: DriftReport) -> list[CheckpointFindingSummary]:
+    summaries: list[CheckpointFindingSummary] = []
+    for finding in report.findings[:6]:
+        summaries.append(
+            CheckpointFindingSummary(
+                rule=finding.rule,
+                category=finding.category,
+                title=finding.title,
+                score=finding.score,
+                evidence=finding.evidence[:4],
+                snippet=finding.snippet,
+            )
+        )
+    return summaries
