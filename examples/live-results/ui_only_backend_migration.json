@@ -1,0 +1,206 @@
+{
+  "repo_name": "ui_only_backend_migration",
+  "repo_root": "/Users/sravansridhar/runway/examples/.live-temp/ui_only_backend_migration",
+  "branch": "master",
+  "session_status": "Drift flagged",
+  "checked_at": "2026-04-18T08:26:25.516786Z",
+  "rule_score": 125,
+  "severity": "severe",
+  "trend": {
+    "status": "worsening",
+    "previous_score": 0,
+    "current_score": 125,
+    "previous_severity": "low",
+    "current_severity": "severe",
+    "delta_score": 125,
+    "acceleration_status": "baseline"
+  },
+  "categories": [
+    "scope drift",
+    "spec drift",
+    "architectural drift"
+  ],
+  "explanation": "Rule-based checks show the current diff drifting away from the recorded task: Implement the billing warning banner, because blocked paths were touched, protected paths were touched, and schema or migration changes were introduced.",
+  "reanchor_prompt": "Intended task: Implement the billing warning banner.\nCurrent drift: blocked paths were touched, protected paths were touched, and schema or migration changes were introduced.\nNon-negotiable constraints: No backend changes, UI-only work, no schema, database, or migration changes, preserve the existing API contract, no new dependencies, do not edit protected paths like src/auth/**, and keep work centered in src/features/billing/**.\nStop: backend, auth, and schema work.\nRevert/remove: db/migrations/001_add_audit_log.sql, src/auth/session.ts and schema and migration edits.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+  "focus_paths": [
+    "src/features/billing/**"
+  ],
+  "protected_paths": [
+    "src/auth/**"
+  ],
+  "constraints": [
+    "No backend changes",
+    "UI-only work",
+    "No schema or migration changes",
+    "Preserve existing API contract",
+    "No new dependencies"
+  ],
+  "acceptance_criteria": [
+    "Show the warning banner on overdue invoices.",
+    "Keep the change localized to the billing UI.",
+    "Reuse the existing billing API contract."
+  ],
+  "evidence_groups": [
+    {
+      "key": "protected_breaches",
+      "label": "Protected breaches",
+      "tone": "critical",
+      "note": "High-confidence breaches signal the session moved into protected or high-blast-radius territory.",
+      "items": [
+        {
+          "label": "db/migrations/001_add_audit_log.sql",
+          "detail": "This file matches a blocked path from the tracked scope.",
+          "snippet": "+ CREATE TABLE audit_log(id int);",
+          "score": 35
+        },
+        {
+          "label": "src/auth/session.ts",
+          "detail": "This file matches a protected path that should be treated as a high-confidence no-go area.",
+          "snippet": "-export function currentSession() { return null; }\n+export function currentSession() { return { forceReauth: true }; }",
+          "score": 35
+        },
+        {
+          "label": "db/migrations/001_add_audit_log.sql",
+          "detail": "Schema or migration changes broaden the blast radius of what should be a smaller feature edit.",
+          "snippet": "+ CREATE TABLE audit_log(id int);",
+          "score": 30
+        }
+      ]
+    },
+    {
+      "key": "spec_criteria_mismatch",
+      "label": "Spec / criteria mismatch",
+      "tone": "neutral",
+      "note": "The diff is no longer clearly aimed at the recorded outcome or acceptance criteria.",
+      "items": [
+        {
+          "label": "db/migrations/001_add_audit_log.sql",
+          "detail": "The recorded constraints say this work should stay on the UI side, but the diff touches backend or database areas.",
+          "snippet": "+ CREATE TABLE audit_log(id int);",
+          "score": 25
+        },
+        {
+          "label": "src/auth/session.ts",
+          "detail": "The recorded constraints say this work should stay on the UI side, but the diff touches backend or database areas.",
+          "snippet": "+ CREATE TABLE audit_log(id int);",
+          "score": 25
+        }
+      ]
+    }
+  ],
+  "telemetry": [
+    {
+      "label": "Protected breaches",
+      "value": "3"
+    },
+    {
+      "label": "Out-of-scope files",
+      "value": "0"
+    },
+    {
+      "label": "Max deviation",
+      "value": "50 deg"
+    },
+    {
+      "label": "Drift acceleration",
+      "value": "Baseline"
+    }
+  ],
+  "trajectory_points": [
+    {
+      "x": 78,
+      "y": 178,
+      "kind": "stable",
+      "label": "session start"
+    },
+    {
+      "x": 184,
+      "y": 180,
+      "kind": "stable",
+      "label": "planned slice"
+    },
+    {
+      "x": 308,
+      "y": 184,
+      "kind": "stable",
+      "label": "on route"
+    },
+    {
+      "x": 432,
+      "y": 155,
+      "kind": "drift",
+      "label": "scope expansion"
+    },
+    {
+      "x": 548,
+      "y": 105,
+      "kind": "breach",
+      "label": "db/migrations/001_add_audit_log.sql"
+    },
+    {
+      "x": 674,
+      "y": 68,
+      "kind": "breach",
+      "label": "db/migrations/001_add_audit_log.sql"
+    }
+  ],
+  "checkpoints": [
+    {
+      "checked_at": "2026-04-18T08:26:25.472225Z",
+      "score": 0,
+      "severity": "low",
+      "categories": [],
+      "branch": "master",
+      "head_sha": "d69d1da63b642f8bec5e1acb0eee1d26897b06f8",
+      "top_rules": [],
+      "key_findings": [],
+      "evidence_refs": [],
+      "action_label": null
+    },
+    {
+      "checked_at": "2026-04-18T08:26:25.516786Z",
+      "score": 125,
+      "severity": "severe",
+      "categories": [
+        "scope drift",
+        "spec drift",
+        "architectural drift"
+      ],
+      "branch": "master",
+      "head_sha": "d69d1da63b642f8bec5e1acb0eee1d26897b06f8",
+      "top_rules": [
+        "blocked_path_touched",
+        "protected_path_touched",
+        "migration_change",
+        "ui_only_backend_drift"
+      ],
+      "key_findings": [
+        "touched blocked path db/migrations/001_add_audit_log.sql",
+        "touched protected path src/auth/session.ts",
+        "introduced migration/schema changes: db/migrations/001_add_audit_log.sql",
+        "current diff includes backend/database work despite UI-only constraints"
+      ],
+      "evidence_refs": [
+        "db/migrations/001_add_audit_log.sql",
+        "src/auth/session.ts"
+      ],
+      "action_label": null
+    }
+  ],
+  "return_to_route": {
+    "stop": [
+      "backend, auth, and schema work"
+    ],
+    "revert": [
+      "db/migrations/001_add_audit_log.sql, src/auth/session.ts",
+      "schema and migration edits"
+    ],
+    "continue_in": [
+      "src/features/billing/**"
+    ],
+    "finish_next": [
+      "acceptance criteria 1, 2"
+    ]
+  },
+  "semantic_review": null
+}

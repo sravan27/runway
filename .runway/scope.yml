@@ -1,0 +1,13 @@
+focus_paths:
+  - src/features/billing/**
+protected_paths:
+  - src/auth/**
+allowed_paths:
+  - src/features/billing/**
+  - src/components/payments/**
+blocked_paths:
+  - db/migrations/**
+max_files_changed: 12
+max_insertions: 500
+prefer_small_diff: true
+forbid_new_dependencies: true

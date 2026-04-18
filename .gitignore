@@ -1,0 +1,17 @@
+__pycache__/
+.pytest_cache/
+.coverage
+.mypy_cache/
+.venv/
+dist/
+build/
+*.pyc
+.runway/state.json
+frontend/node_modules/
+frontend/dist/
+examples/.live-temp/
+frontend/*.d.ts
+frontend/*.tsbuildinfo
+frontend/tailwind.config.js
+frontend/vite.config.js
+frontend/vitest.config.js

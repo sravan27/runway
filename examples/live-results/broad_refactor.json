@@ -1,0 +1,238 @@
+{
+  "repo_name": "broad_refactor",
+  "repo_root": "/Users/sravansridhar/runway/examples/.live-temp/broad_refactor",
+  "branch": "master",
+  "session_status": "Drift flagged",
+  "checked_at": "2026-04-18T08:26:25.664446Z",
+  "rule_score": 165,
+  "severity": "severe",
+  "trend": {
+    "status": "worsening",
+    "previous_score": 0,
+    "current_score": 165,
+    "previous_severity": "low",
+    "current_severity": "severe",
+    "delta_score": 165,
+    "acceleration_status": "baseline"
+  },
+  "categories": [
+    "scope drift",
+    "architectural drift"
+  ],
+  "explanation": "Rule-based checks show the current diff drifting away from the recorded task: Add a compact invoice overdue badge in the billing overview, because changes moved outside the recorded scope, changes moved outside the recorded scope, and changes moved outside the recorded scope.",
+  "reanchor_prompt": "Intended task: Add a compact invoice overdue badge in the billing overview.\nCurrent drift: changes moved outside the recorded scope.\nNon-negotiable constraints: no new dependencies and keep work centered in src/features/billing/**.\nStop: broad shared/core refactors.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+  "focus_paths": [
+    "src/features/billing/**"
+  ],
+  "protected_paths": [],
+  "constraints": [
+    "No new dependencies"
+  ],
+  "acceptance_criteria": [
+    "Render a small badge in the billing overview.",
+    "Keep the change localized to billing UI files."
+  ],
+  "evidence_groups": [
+    {
+      "key": "protected_breaches",
+      "label": "Protected breaches",
+      "tone": "critical",
+      "note": "High-confidence breaches signal the session moved into protected or high-blast-radius territory.",
+      "items": [
+        {
+          "label": "src/common/logger.ts",
+          "detail": "This change reaches into shared or core code for a local feature-sized task.",
+          "snippet": null,
+          "score": 15
+        },
+        {
+          "label": "src/core/http/client.ts",
+          "detail": "This change reaches into shared or core code for a local feature-sized task.",
+          "snippet": "-export function createClient() { return null; }\n+export function createClient(timeout = 0) { return { timeout }; }",
+          "score": 15
+        },
+        {
+          "label": "src/shared/formatters/currency.ts",
+          "detail": "This change reaches into shared or core code for a local feature-sized task.",
+          "snippet": "-export function formatCurrency() { return '$0'; }\n+export function formatCurrency(locale?: string) { return locale || '$0'; }",
+          "score": 15
+        },
+        {
+          "label": "src/shared/hooks/useFeatureFlags.ts",
+          "detail": "This change reaches into shared or core code for a local feature-sized task.",
+          "snippet": "+ export function useFeatureFlags() { return []; }",
+          "score": 15
+        }
+      ]
+    },
+    {
+      "key": "out_of_scope_drift",
+      "label": "Out-of-scope drift",
+      "tone": "warning",
+      "note": "The current diff is spreading outside the intended feature corridor.",
+      "items": [
+        {
+          "label": "src/common/logger.ts",
+          "detail": "This file falls outside the allowed path list for the current task.",
+          "snippet": null,
+          "score": 20
+        },
+        {
+          "label": "src/core/http/client.ts",
+          "detail": "This file falls outside the allowed path list for the current task.",
+          "snippet": "-export function createClient() { return null; }\n+export function createClient(timeout = 0) { return { timeout }; }",
+          "score": 20
+        },
+        {
+          "label": "src/shared/formatters/currency.ts",
+          "detail": "This file falls outside the allowed path list for the current task.",
+          "snippet": "-export function formatCurrency() { return '$0'; }\n+export function formatCurrency(locale?: string) { return locale || '$0'; }",
+          "score": 20
+        },
+        {
+          "label": "src/shared/hooks/useFeatureFlags.ts",
+          "detail": "This file falls outside the allowed path list for the current task.",
+          "snippet": "+ export function useFeatureFlags() { return []; }",
+          "score": 20
+        },
+        {
+          "label": "src/common/logger.ts",
+          "detail": "The current diff spans multiple unrelated directories instead of staying localized.",
+          "snippet": "-export function createClient() { return null; }\n+export function createClient(timeout = 0) { return { timeout }; }",
+          "score": 15
+        },
+        {
+          "label": "src/core/http/client.ts",
+          "detail": "The current diff spans multiple unrelated directories instead of staying localized.",
+          "snippet": "-export function createClient() { return null; }\n+export function createClient(timeout = 0) { return { timeout }; }",
+          "score": 15
+        },
+        {
+          "label": "src/common/logger.ts",
+          "detail": "The current diff touches more non-focus files than expected for the intended feature slice.",
+          "snippet": "+ export function PaymentsTable() { return null; }",
+          "score": 10
+        },
+        {
+          "label": "src/components/payments/table.tsx",
+          "detail": "The current diff touches more non-focus files than expected for the intended feature slice.",
+          "snippet": "+ export function PaymentsTable() { return null; }",
+          "score": 10
+        }
+      ]
+    }
+  ],
+  "telemetry": [
+    {
+      "label": "Protected breaches",
+      "value": "4"
+    },
+    {
+      "label": "Out-of-scope files",
+      "value": "8"
+    },
+    {
+      "label": "Max deviation",
+      "value": "72 deg"
+    },
+    {
+      "label": "Drift acceleration",
+      "value": "Baseline"
+    }
+  ],
+  "trajectory_points": [
+    {
+      "x": 78,
+      "y": 178,
+      "kind": "stable",
+      "label": "session start"
+    },
+    {
+      "x": 184,
+      "y": 180,
+      "kind": "stable",
+      "label": "planned slice"
+    },
+    {
+      "x": 308,
+      "y": 184,
+      "kind": "stable",
+      "label": "on route"
+    },
+    {
+      "x": 432,
+      "y": 139,
+      "kind": "drift",
+      "label": "src/common/logger.ts"
+    },
+    {
+      "x": 548,
+      "y": 123,
+      "kind": "breach",
+      "label": "protected zone"
+    },
+    {
+      "x": 674,
+      "y": 86,
+      "kind": "breach",
+      "label": "schema drift"
+    }
+  ],
+  "checkpoints": [
+    {
+      "checked_at": "2026-04-18T08:26:25.613429Z",
+      "score": 0,
+      "severity": "low",
+      "categories": [],
+      "branch": "master",
+      "head_sha": "c0e46b669d8ddda194e88ff8dc6fcd7ca382abfc",
+      "top_rules": [],
+      "key_findings": [],
+      "evidence_refs": [],
+      "action_label": null
+    },
+    {
+      "checked_at": "2026-04-18T08:26:25.664446Z",
+      "score": 165,
+      "severity": "severe",
+      "categories": [
+        "scope drift",
+        "architectural drift"
+      ],
+      "branch": "master",
+      "head_sha": "c0e46b669d8ddda194e88ff8dc6fcd7ca382abfc",
+      "top_rules": [
+        "out_of_scope_file",
+        "out_of_scope_file",
+        "out_of_scope_file",
+        "out_of_scope_file"
+      ],
+      "key_findings": [
+        "changed out-of-scope file src/common/logger.ts",
+        "changed out-of-scope file src/core/http/client.ts",
+        "changed out-of-scope file src/shared/formatters/currency.ts",
+        "changed out-of-scope file src/shared/hooks/useFeatureFlags.ts"
+      ],
+      "evidence_refs": [
+        "src/common/logger.ts",
+        "src/core/http/client.ts",
+        "src/shared/formatters/currency.ts",
+        "src/shared/hooks/useFeatureFlags.ts"
+      ],
+      "action_label": null
+    }
+  ],
+  "return_to_route": {
+    "stop": [
+      "broad shared/core refactors"
+    ],
+    "revert": [],
+    "continue_in": [
+      "src/features/billing/**"
+    ],
+    "finish_next": [
+      "acceptance criteria 1, 2"
+    ]
+  },
+  "semantic_review": null
+}

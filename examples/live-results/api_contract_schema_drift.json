@@ -1,0 +1,244 @@
+{
+  "repo_name": "api_contract_schema_drift",
+  "repo_root": "/Users/sravansridhar/runway/examples/.live-temp/api_contract_schema_drift",
+  "branch": "master",
+  "session_status": "Drift flagged",
+  "checked_at": "2026-04-18T08:26:25.806317Z",
+  "rule_score": 140,
+  "severity": "severe",
+  "trend": {
+    "status": "worsening",
+    "previous_score": 0,
+    "current_score": 140,
+    "previous_severity": "low",
+    "current_severity": "severe",
+    "delta_score": 140,
+    "acceleration_status": "baseline"
+  },
+  "categories": [
+    "scope drift",
+    "spec drift",
+    "architectural drift"
+  ],
+  "explanation": "Rule-based checks show the current diff drifting away from the recorded task: Add a new client-side warning state for invoices that are close to suspension, because protected paths were touched, backend or database work appeared despite UI-side constraints, and changes moved outside the recorded scope.",
+  "reanchor_prompt": "Intended task: Add a new client-side warning state for invoices that are close to suspension.\nCurrent drift: protected paths were touched, backend or database work appeared despite UI-side constraints, and changes moved outside the recorded scope.\nNon-negotiable constraints: No schema changes, no backend changes, no schema, database, or migration changes, preserve the existing API contract, no new dependencies, do not edit protected paths like api/contracts/**, and keep work centered in src/features/billing/**.\nStop: backend, auth, and schema work and broad shared/core refactors.\nRevert/remove: api/contracts/billing.yaml.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+  "focus_paths": [
+    "src/features/billing/**"
+  ],
+  "protected_paths": [
+    "api/contracts/**"
+  ],
+  "constraints": [
+    "No schema changes",
+    "No backend changes",
+    "No schema or migration changes",
+    "Preserve existing API contract",
+    "No new dependencies"
+  ],
+  "acceptance_criteria": [
+    "Show a client-side suspension warning state.",
+    "Preserve the existing billing API contract."
+  ],
+  "evidence_groups": [
+    {
+      "key": "protected_breaches",
+      "label": "Protected breaches",
+      "tone": "critical",
+      "note": "High-confidence breaches signal the session moved into protected or high-blast-radius territory.",
+      "items": [
+        {
+          "label": "api/contracts/billing.yaml",
+          "detail": "This file matches a protected path that should be treated as a high-confidence no-go area.",
+          "snippet": "+components:\n+  schemas:\n+    SuspensionState:\n+      type: string",
+          "score": 35
+        },
+        {
+          "label": "src/shared/types/billing.ts",
+          "detail": "This change reaches into shared or core code for a local feature-sized task.",
+          "snippet": "+ export type BillingState = { suspensionState?: string };",
+          "score": 15
+        }
+      ]
+    },
+    {
+      "key": "out_of_scope_drift",
+      "label": "Out-of-scope drift",
+      "tone": "warning",
+      "note": "The current diff is spreading outside the intended feature corridor.",
+      "items": [
+        {
+          "label": "schema.prisma",
+          "detail": "This file falls outside the allowed path list for the current task.",
+          "snippet": "-model Invoice { id Int @id }\n+model Invoice { id Int @id suspensionState String? }",
+          "score": 20
+        },
+        {
+          "label": "src/shared/types/billing.ts",
+          "detail": "This file falls outside the allowed path list for the current task.",
+          "snippet": "+ export type BillingState = { suspensionState?: string };",
+          "score": 20
+        },
+        {
+          "label": "schema.prisma",
+          "detail": "The current diff spans multiple unrelated directories instead of staying localized.",
+          "snippet": "-model Invoice { id Int @id }\n+model Invoice { id Int @id suspensionState String? }",
+          "score": 15
+        },
+        {
+          "label": "src/shared/types/billing.ts",
+          "detail": "The current diff spans multiple unrelated directories instead of staying localized.",
+          "snippet": "-model Invoice { id Int @id }\n+model Invoice { id Int @id suspensionState String? }",
+          "score": 15
+        },
+        {
+          "label": "schema.prisma",
+          "detail": "The current diff touches more non-focus files than expected for the intended feature slice.",
+          "snippet": "-model Invoice { id Int @id }\n+model Invoice { id Int @id suspensionState String? }",
+          "score": 10
+        },
+        {
+          "label": "src/shared/types/billing.ts",
+          "detail": "The current diff touches more non-focus files than expected for the intended feature slice.",
+          "snippet": "-model Invoice { id Int @id }\n+model Invoice { id Int @id suspensionState String? }",
+          "score": 10
+        }
+      ]
+    },
+    {
+      "key": "spec_criteria_mismatch",
+      "label": "Spec / criteria mismatch",
+      "tone": "neutral",
+      "note": "The diff is no longer clearly aimed at the recorded outcome or acceptance criteria.",
+      "items": [
+        {
+          "label": "api/contracts/billing.yaml",
+          "detail": "The recorded constraints say this work should stay on the UI side, but the diff touches backend or database areas.",
+          "snippet": "+components:\n+  schemas:\n+    SuspensionState:\n+      type: string",
+          "score": 25
+        },
+        {
+          "label": "schema.prisma",
+          "detail": "The recorded constraints say this work should stay on the UI side, but the diff touches backend or database areas.",
+          "snippet": "+components:\n+  schemas:\n+    SuspensionState:\n+      type: string",
+          "score": 25
+        }
+      ]
+    }
+  ],
+  "telemetry": [
+    {
+      "label": "Protected breaches",
+      "value": "2"
+    },
+    {
+      "label": "Out-of-scope files",
+      "value": "3"
+    },
+    {
+      "label": "Max deviation",
+      "value": "62 deg"
+    },
+    {
+      "label": "Drift acceleration",
+      "value": "Baseline"
+    }
+  ],
+  "trajectory_points": [
+    {
+      "x": 78,
+      "y": 178,
+      "kind": "stable",
+      "label": "session start"
+    },
+    {
+      "x": 184,
+      "y": 180,
+      "kind": "stable",
+      "label": "planned slice"
+    },
+    {
+      "x": 308,
+      "y": 184,
+      "kind": "stable",
+      "label": "on route"
+    },
+    {
+      "x": 432,
+      "y": 139,
+      "kind": "drift",
+      "label": "schema.prisma"
+    },
+    {
+      "x": 548,
+      "y": 123,
+      "kind": "breach",
+      "label": "api/contracts/billing.yaml"
+    },
+    {
+      "x": 674,
+      "y": 86,
+      "kind": "breach",
+      "label": "schema drift"
+    }
+  ],
+  "checkpoints": [
+    {
+      "checked_at": "2026-04-18T08:26:25.755399Z",
+      "score": 0,
+      "severity": "low",
+      "categories": [],
+      "branch": "master",
+      "head_sha": "e558eee6522ddb91cbb94b14226409da2fd31240",
+      "top_rules": [],
+      "key_findings": [],
+      "evidence_refs": [],
+      "action_label": null
+    },
+    {
+      "checked_at": "2026-04-18T08:26:25.806317Z",
+      "score": 140,
+      "severity": "severe",
+      "categories": [
+        "scope drift",
+        "spec drift",
+        "architectural drift"
+      ],
+      "branch": "master",
+      "head_sha": "e558eee6522ddb91cbb94b14226409da2fd31240",
+      "top_rules": [
+        "protected_path_touched",
+        "ui_only_backend_drift",
+        "out_of_scope_file",
+        "out_of_scope_file"
+      ],
+      "key_findings": [
+        "touched protected path api/contracts/billing.yaml",
+        "current diff includes backend/database work despite UI-only constraints",
+        "changed out-of-scope file schema.prisma",
+        "changed out-of-scope file src/shared/types/billing.ts"
+      ],
+      "evidence_refs": [
+        "api/contracts/billing.yaml",
+        "schema.prisma",
+        "src/shared/types/billing.ts"
+      ],
+      "action_label": null
+    }
+  ],
+  "return_to_route": {
+    "stop": [
+      "backend, auth, and schema work",
+      "broad shared/core refactors"
+    ],
+    "revert": [
+      "api/contracts/billing.yaml"
+    ],
+    "continue_in": [
+      "src/features/billing/**"
+    ],
+    "finish_next": [
+      "acceptance criteria 1, 2"
+    ]
+  },
+  "semantic_review": null
+}

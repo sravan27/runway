@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "runway-cli"
+version = "0.1.0"
+description = "A repo-native drift monitor for AI-assisted coding sessions."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "OpenAI Codex" },
+]
+dependencies = [
+  "typer>=0.12,<1.0",
+  "pydantic>=2,<3",
+  "PyYAML>=6,<7",
+  "fastapi>=0.115,<1.0",
+  "uvicorn>=0.30,<1.0",
+]
+
+[project.scripts]
+runway = "runway.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["runway"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
