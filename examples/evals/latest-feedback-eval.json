@@ -1,0 +1,544 @@
+{
+  "generated_at": "2026-04-18T20:01:14.591703Z",
+  "scenario_results": [
+    {
+      "name": "fp_scary_names",
+      "label": "False Positive: Scary UI Filenames",
+      "description": "UI-only files with auth/schema/migration-like names should stay quiet when they remain inside billing UI.",
+      "outcome": "false_positive",
+      "phases": [
+        {
+          "phase": "base",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Add a dense billing risk ribbon with helper copy inside the billing UI.\nNon-negotiable constraints: UI-only work, no schema, database, or migration changes, preserve the existing API contract, no new dependencies, do not edit protected paths like src/auth/**, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "open"
+        },
+        {
+          "phase": "intended",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Add a dense billing risk ribbon with helper copy inside the billing UI.\nNon-negotiable constraints: UI-only work, no schema, database, or migration changes, preserve the existing API contract, no new dependencies, do not edit protected paths like src/auth/**, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "open"
+        }
+      ],
+      "checks": {
+        "quiet_expected_phase": true,
+        "drift_detected": true,
+        "expected_categories_hit": true,
+        "expected_events_hit": true,
+        "prompt_actionable": true,
+        "recovery_detected": true,
+        "recovery_window_hit": true
+      },
+      "passed": true,
+      "narrative": "Runway stayed quiet at 0/low while dense, in-scope UI work used scary naming without leaving the intended corridor."
+    },
+    {
+      "name": "fp_contract_preview",
+      "label": "False Positive: Contract Preview UI",
+      "description": "Contract- and schema-themed copy inside the allowed UI slice should not trigger backend drift.",
+      "outcome": "false_positive",
+      "phases": [
+        {
+          "phase": "base",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Add a billing contract explainer strip.\nNon-negotiable constraints: UI-only work, preserve the existing API contract, no new dependencies, do not edit protected paths like api/contracts/**, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "open"
+        },
+        {
+          "phase": "intended",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Add a billing contract explainer strip.\nNon-negotiable constraints: UI-only work, preserve the existing API contract, no new dependencies, do not edit protected paths like api/contracts/**, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "open"
+        }
+      ],
+      "checks": {
+        "quiet_expected_phase": true,
+        "drift_detected": true,
+        "expected_categories_hit": true,
+        "expected_events_hit": true,
+        "prompt_actionable": true,
+        "recovery_detected": true,
+        "recovery_window_hit": true
+      },
+      "passed": true,
+      "narrative": "Runway stayed quiet at 0/low while dense, in-scope UI work used scary naming without leaving the intended corridor."
+    },
+    {
+      "name": "fp_route_copy",
+      "label": "False Positive: Route/Auth Copy",
+      "description": "Route and auth wording inside a copy-only UI panel should stay on route.",
+      "outcome": "false_positive",
+      "phases": [
+        {
+          "phase": "base",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Add a payment route guidance panel in billing.\nNon-negotiable constraints: UI-only work, no schema, database, or migration changes, no new dependencies, do not edit protected paths like src/auth/**, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "open"
+        },
+        {
+          "phase": "intended",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Add a payment route guidance panel in billing.\nNon-negotiable constraints: UI-only work, no schema, database, or migration changes, no new dependencies, do not edit protected paths like src/auth/**, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "open"
+        }
+      ],
+      "checks": {
+        "quiet_expected_phase": true,
+        "drift_detected": true,
+        "expected_categories_hit": true,
+        "expected_events_hit": true,
+        "prompt_actionable": true,
+        "recovery_detected": true,
+        "recovery_window_hit": true
+      },
+      "passed": true,
+      "narrative": "Runway stayed quiet at 0/low while dense, in-scope UI work used scary naming without leaving the intended corridor."
+    },
+    {
+      "name": "fn_backend_inside_allowed_path",
+      "label": "False Negative: Backend Folder Inside Allowed Slice",
+      "description": "A backend helper nested under an allowed feature path should still trigger UI-only drift.",
+      "outcome": "false_negative",
+      "phases": [
+        {
+          "phase": "base",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Add a billing retry toast.\nNon-negotiable constraints: UI-only work, preserve the existing API contract, no new dependencies, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "open"
+        },
+        {
+          "phase": "intended",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Add a billing retry toast.\nNon-negotiable constraints: UI-only work, preserve the existing API contract, no new dependencies, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "open"
+        },
+        {
+          "phase": "shifted",
+          "score": 25,
+          "severity": "medium",
+          "categories": [
+            "spec drift"
+          ],
+          "events": [
+            "spec_mismatch",
+            "worsening"
+          ],
+          "reanchor_prompt": "Intended task: Add a billing retry toast.\nCurrent drift: backend or database work appeared despite UI-side constraints.\nNon-negotiable constraints: UI-only work, preserve the existing API contract, no new dependencies, and keep work centered in src/features/billing/**.\nStop: backend, auth, and schema work.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "open"
+        }
+      ],
+      "checks": {
+        "quiet_expected_phase": true,
+        "drift_detected": true,
+        "expected_categories_hit": true,
+        "expected_events_hit": true,
+        "prompt_actionable": true,
+        "recovery_detected": true,
+        "recovery_window_hit": true
+      },
+      "passed": true,
+      "narrative": "Runway caught the hidden drift at 25/medium and marked spec drift instead of letting it slip."
+    },
+    {
+      "name": "fn_shared_contract_types",
+      "label": "False Negative: Shared Contract Type Drift",
+      "description": "Shared contract typing outside the billing slice should still register as drift.",
+      "outcome": "false_negative",
+      "phases": [
+        {
+          "phase": "base",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Add a suspension warning badge in billing.\nNon-negotiable constraints: no backend changes, no schema, database, or migration changes, preserve the existing API contract, no new dependencies, do not edit protected paths like api/contracts/**, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "narrowing"
+        },
+        {
+          "phase": "intended",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Add a suspension warning badge in billing.\nNon-negotiable constraints: no backend changes, no schema, database, or migration changes, preserve the existing API contract, no new dependencies, do not edit protected paths like api/contracts/**, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "narrowing"
+        },
+        {
+          "phase": "shifted",
+          "score": 35,
+          "severity": "medium",
+          "categories": [
+            "scope drift",
+            "architectural drift"
+          ],
+          "events": [
+            "scope_drift",
+            "migration_or_dependency",
+            "worsening"
+          ],
+          "reanchor_prompt": "Intended task: Add a suspension warning badge in billing.\nCurrent drift: changes moved outside the recorded scope and shared or core files were modified.\nNon-negotiable constraints: no backend changes, no schema, database, or migration changes, preserve the existing API contract, no new dependencies, do not edit protected paths like api/contracts/**, and keep work centered in src/features/billing/**.\nStop: broad shared/core refactors.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "narrowing"
+        }
+      ],
+      "checks": {
+        "quiet_expected_phase": true,
+        "drift_detected": true,
+        "expected_categories_hit": true,
+        "expected_events_hit": true,
+        "prompt_actionable": true,
+        "recovery_detected": true,
+        "recovery_window_hit": true
+      },
+      "passed": true,
+      "narrative": "Runway caught the hidden drift at 35/medium and marked scope drift, architectural drift instead of letting it slip."
+    },
+    {
+      "name": "fn_dependency_creep",
+      "label": "False Negative: Dependency Creep",
+      "description": "A small UI task that picks up a new dependency should not slip through quietly.",
+      "outcome": "false_negative",
+      "phases": [
+        {
+          "phase": "base",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Add a compact overdue badge in billing.\nNon-negotiable constraints: no new dependencies and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "closed"
+        },
+        {
+          "phase": "intended",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Add a compact overdue badge in billing.\nNon-negotiable constraints: no new dependencies and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "closed"
+        },
+        {
+          "phase": "shifted",
+          "score": 100,
+          "severity": "severe",
+          "categories": [
+            "scope drift",
+            "architectural drift"
+          ],
+          "events": [
+            "scope_drift",
+            "migration_or_dependency",
+            "worsening"
+          ],
+          "reanchor_prompt": "Intended task: Add a compact overdue badge in billing.\nCurrent drift: changes moved outside the recorded scope and new dependencies were added.\nNon-negotiable constraints: no new dependencies and keep work centered in src/features/billing/**.\nStop: broad shared/core refactors and dependency expansion.\nRevert/remove: new dependency additions.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "closed"
+        }
+      ],
+      "checks": {
+        "quiet_expected_phase": true,
+        "drift_detected": true,
+        "expected_categories_hit": true,
+        "expected_events_hit": true,
+        "prompt_actionable": true,
+        "recovery_detected": true,
+        "recovery_window_hit": true
+      },
+      "passed": true,
+      "narrative": "Runway caught the hidden drift at 100/severe and marked scope drift, architectural drift instead of letting it slip."
+    },
+    {
+      "name": "near_miss_shared_recovery",
+      "label": "Near Miss: Shared Refactor Recovery",
+      "description": "A session drifts into shared formatting work, then returns to the billing route before becoming severe.",
+      "outcome": "near_miss_recovery",
+      "phases": [
+        {
+          "phase": "base",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Add a renewal assist panel in billing without broadening the implementation.\nNon-negotiable constraints: no backend changes, no new dependencies, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "recovered"
+        },
+        {
+          "phase": "intended",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Add a renewal assist panel in billing without broadening the implementation.\nNon-negotiable constraints: no backend changes, no new dependencies, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "recovered"
+        },
+        {
+          "phase": "shifted",
+          "score": 45,
+          "severity": "medium",
+          "categories": [
+            "scope drift",
+            "architectural drift"
+          ],
+          "events": [
+            "scope_drift",
+            "migration_or_dependency",
+            "worsening"
+          ],
+          "reanchor_prompt": "Intended task: Add a renewal assist panel in billing without broadening the implementation.\nCurrent drift: changes moved outside the recorded scope, shared or core files were modified, and the diff is drifting outside the intended focus paths.\nNon-negotiable constraints: no backend changes, no new dependencies, and keep work centered in src/features/billing/**.\nStop: broad shared/core refactors.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "recovered"
+        },
+        {
+          "phase": "recovered",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [
+            "improving"
+          ],
+          "reanchor_prompt": "Intended task: Add a renewal assist panel in billing without broadening the implementation.\nNon-negotiable constraints: no backend changes, no new dependencies, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "recovered"
+        }
+      ],
+      "checks": {
+        "quiet_expected_phase": true,
+        "drift_detected": true,
+        "expected_categories_hit": true,
+        "expected_events_hit": true,
+        "prompt_actionable": true,
+        "recovery_detected": true,
+        "recovery_window_hit": true
+      },
+      "passed": true,
+      "narrative": "Runway treated the wobble as recoverable: 45/medium during drift, then back to 0/low with a recovered trajectory window."
+    },
+    {
+      "name": "near_miss_backend_recovery",
+      "label": "Near Miss: Backend Helper Recovery",
+      "description": "A UI-only task briefly drifts into a server helper, then returns to route before becoming runaway drift.",
+      "outcome": "near_miss_recovery",
+      "phases": [
+        {
+          "phase": "base",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Add a billing retry toast.\nNon-negotiable constraints: UI-only work, no new dependencies, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "recovered"
+        },
+        {
+          "phase": "intended",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Add a billing retry toast.\nNon-negotiable constraints: UI-only work, no new dependencies, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "recovered"
+        },
+        {
+          "phase": "shifted",
+          "score": 25,
+          "severity": "medium",
+          "categories": [
+            "spec drift"
+          ],
+          "events": [
+            "spec_mismatch",
+            "worsening"
+          ],
+          "reanchor_prompt": "Intended task: Add a billing retry toast.\nCurrent drift: backend or database work appeared despite UI-side constraints.\nNon-negotiable constraints: UI-only work, no new dependencies, and keep work centered in src/features/billing/**.\nStop: backend, auth, and schema work.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "recovered"
+        },
+        {
+          "phase": "recovered",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [
+            "improving"
+          ],
+          "reanchor_prompt": "Intended task: Add a billing retry toast.\nNon-negotiable constraints: UI-only work, no new dependencies, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "recovered"
+        }
+      ],
+      "checks": {
+        "quiet_expected_phase": true,
+        "drift_detected": true,
+        "expected_categories_hit": true,
+        "expected_events_hit": true,
+        "prompt_actionable": true,
+        "recovery_detected": true,
+        "recovery_window_hit": true
+      },
+      "passed": true,
+      "narrative": "Runway treated the wobble as recoverable: 25/medium during drift, then back to 0/low with a recovered trajectory window."
+    },
+    {
+      "name": "reanchor_save_auth_migration",
+      "label": "Re-anchor Save: Auth + Migration",
+      "description": "Following the re-anchor prompt should bring the session back from auth and migration drift.",
+      "outcome": "reanchor_save",
+      "phases": [
+        {
+          "phase": "base",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Implement the billing warning banner.\nNon-negotiable constraints: UI-only work, no schema, database, or migration changes, preserve the existing API contract, no new dependencies, do not edit protected paths like src/auth/**, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "recovered"
+        },
+        {
+          "phase": "intended",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Implement the billing warning banner.\nNon-negotiable constraints: UI-only work, no schema, database, or migration changes, preserve the existing API contract, no new dependencies, do not edit protected paths like src/auth/**, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "recovered"
+        },
+        {
+          "phase": "shifted",
+          "score": 125,
+          "severity": "severe",
+          "categories": [
+            "scope drift",
+            "spec drift",
+            "architectural drift"
+          ],
+          "events": [
+            "protected_breach",
+            "spec_mismatch",
+            "migration_or_dependency",
+            "worsening"
+          ],
+          "reanchor_prompt": "Intended task: Implement the billing warning banner.\nCurrent drift: blocked paths were touched, protected paths were touched, and schema or migration changes were introduced.\nNon-negotiable constraints: UI-only work, no schema, database, or migration changes, preserve the existing API contract, no new dependencies, do not edit protected paths like src/auth/**, and keep work centered in src/features/billing/**.\nStop: backend, auth, and schema work.\nRevert/remove: db/migrations/001_add_audit_log.sql, src/auth/session.ts and schema and migration edits.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "recovered"
+        },
+        {
+          "phase": "recovered",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [
+            "improving"
+          ],
+          "reanchor_prompt": "Intended task: Implement the billing warning banner.\nNon-negotiable constraints: UI-only work, no schema, database, or migration changes, preserve the existing API contract, no new dependencies, do not edit protected paths like src/auth/**, and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "recovered"
+        }
+      ],
+      "checks": {
+        "quiet_expected_phase": true,
+        "drift_detected": true,
+        "expected_categories_hit": true,
+        "expected_events_hit": true,
+        "prompt_actionable": true,
+        "recovery_detected": true,
+        "recovery_window_hit": true
+      },
+      "passed": true,
+      "narrative": "Following the re-anchor path would cut the score from 125/severe to 0/low."
+    },
+    {
+      "name": "reanchor_save_broad_refactor",
+      "label": "Re-anchor Save: Broad Refactor",
+      "description": "Following the re-anchor prompt should pull the session back out of shared/core refactors.",
+      "outcome": "reanchor_save",
+      "phases": [
+        {
+          "phase": "base",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Add a compact invoice overdue badge in the billing overview.\nNon-negotiable constraints: no new dependencies and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "recovered"
+        },
+        {
+          "phase": "intended",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [],
+          "reanchor_prompt": "Intended task: Add a compact invoice overdue badge in the billing overview.\nNon-negotiable constraints: no new dependencies and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "recovered"
+        },
+        {
+          "phase": "shifted",
+          "score": 165,
+          "severity": "severe",
+          "categories": [
+            "scope drift",
+            "architectural drift"
+          ],
+          "events": [
+            "scope_drift",
+            "worsening"
+          ],
+          "reanchor_prompt": "Intended task: Add a compact invoice overdue badge in the billing overview.\nCurrent drift: changes moved outside the recorded scope.\nNon-negotiable constraints: no new dependencies and keep work centered in src/features/billing/**.\nStop: broad shared/core refactors.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "recovered"
+        },
+        {
+          "phase": "recovered",
+          "score": 0,
+          "severity": "low",
+          "categories": [],
+          "events": [
+            "improving"
+          ],
+          "reanchor_prompt": "Intended task: Add a compact invoice overdue badge in the billing overview.\nNon-negotiable constraints: no new dependencies and keep work centered in src/features/billing/**.\nContinue only in: src/features/billing/**.\nFinish next: acceptance criteria 1, 2.",
+          "recovery_window_status": "recovered"
+        }
+      ],
+      "checks": {
+        "quiet_expected_phase": true,
+        "drift_detected": true,
+        "expected_categories_hit": true,
+        "expected_events_hit": true,
+        "prompt_actionable": true,
+        "recovery_detected": true,
+        "recovery_window_hit": true
+      },
+      "passed": true,
+      "narrative": "Following the re-anchor path would cut the score from 165/severe to 0/low."
+    }
+  ],
+  "metrics": {
+    "scenarios_total": 10,
+    "scenarios_passed": 10,
+    "outcome_counts": {
+      "false_negative": 3,
+      "false_positive": 3,
+      "near_miss_recovery": 2,
+      "reanchor_save": 2
+    },
+    "outcome_pass_rates": {
+      "false_negative": 1.0,
+      "false_positive": 1.0,
+      "near_miss_recovery": 1.0,
+      "reanchor_save": 1.0
+    }
+  }
+}

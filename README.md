@@ -238,6 +238,26 @@ Artifacts:
 - [examples/evals/latest-shift-eval.json](examples/evals/latest-shift-eval.json)
 - [examples/evals/shift-ratchet-baseline.json](examples/evals/shift-ratchet-baseline.json)
 
+## Synthetic Feedback Replay
+
+Runway also includes a synthetic feedback replay harness for the exact user outcomes we want to earn:
+
+- `3 false positives`
+- `3 false negatives`
+- `2 near-miss recoveries`
+- `2 "this re-anchor actually saved me" cases`
+
+Run it with:
+
+```bash
+python3 scripts/run_feedback_eval.py
+```
+
+Artifacts:
+
+- [examples/feedback-simulation.md](examples/feedback-simulation.md)
+- [examples/evals/latest-feedback-eval.json](examples/evals/latest-feedback-eval.json)
+
 ## Testing
 
 ```bash
@@ -253,4 +273,5 @@ npm run build
 ```bash
 python3 scripts/collect_live_scenarios.py
 python3 scripts/run_shift_eval.py
+python3 scripts/run_feedback_eval.py
 ```
